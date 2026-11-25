@@ -488,6 +488,602 @@
       color: var(--primary-light);
     }
 
+    .kpi-period-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 6px 4px;
+    }
+
+    .kpi-period-menu.has-calendar-open {
+      min-width: 278px;
+    }
+
+    .kpi-inline-calendar-wrap {
+      display: none;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(249, 106, 36, 0.2);
+      animation: miniCalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kpi-inline-calendar-wrap.is-open {
+      display: block;
+    }
+
+    @keyframes miniCalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MINI CALENDÁRIO EXCLUSIVO ALVO02FIT (TOOLBAR + CARD KPI) */
+    .period-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .toolbar-cal-btn {
+      height: 35px;
+      min-width: 35px;
+      padding: 0 9px;
+      border-radius: 10px;
+      background: rgba(255, 90, 0, 0.08);
+      border: 1px solid rgba(255, 90, 0, 0.28);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .toolbar-cal-btn:hover,
+    .period-filter-wrap.cal-open .toolbar-cal-btn {
+      background: rgba(255, 90, 0, 0.2);
+      border-color: rgba(255, 90, 0, 0.7);
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.24);
+      color: #ffffff;
+    }
+    .toolbar-cal-btn.has-date {
+      background: linear-gradient(135deg, rgba(255, 126, 54, 0.24) 0%, rgba(241, 90, 36, 0.16) 100%);
+      border-color: rgba(249, 106, 36, 0.65);
+      color: #ffffff;
+      padding: 0 8px 0 10px;
+    }
+    .toolbar-cal-date-label {
+      display: none;
+    }
+    .toolbar-cal-btn.has-date .toolbar-cal-date-label {
+      display: inline;
+    }
+    .toolbar-cal-clear {
+      display: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      transition: background 0.15s ease;
+    }
+    .toolbar-cal-btn.has-date .toolbar-cal-clear {
+      display: inline-flex;
+    }
+    .toolbar-cal-clear:hover {
+      background: rgba(239, 68, 68, 0.7);
+    }
+
+    .toolbar-cal-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 276px;
+      background: linear-gradient(165deg, #21100a 0%, #140805 100%);
+      border: 1px solid rgba(249, 106, 36, 0.42);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.85), 0 0 28px rgba(249, 106, 36, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 180;
+    }
+    .period-filter-wrap.cal-open .toolbar-cal-popover {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .mini-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mini-cal-month-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: capitalize;
+      letter-spacing: 0.3px;
+    }
+    .mini-cal-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-cal-nav-btn:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ffffff;
+    }
+
+    .mini-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .mini-cal-weekday {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 3px 0;
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .mini-cal-day {
+      position: relative;
+      height: 32px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+    .mini-cal-day:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .mini-cal-day.is-outside {
+      color: rgba(166, 154, 145, 0.32);
+    }
+    .mini-cal-day.is-today {
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ff9457;
+      font-weight: 700;
+    }
+    .mini-cal-day.is-selected {
+      background: linear-gradient(135deg, #ff7e36 0%, #f15a24 100%);
+      border-color: #ff9b63;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(249, 106, 36, 0.45);
+    }
+    .mini-cal-day.has-bookings::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
+    }
+    .mini-cal-day.is-selected.has-bookings::after {
+      background: #ffffff;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .mini-cal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mini-cal-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+    .mini-cal-legend-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
+    }
+    .mini-cal-quick-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-cal-quick-btn:hover {
+      background: rgba(249, 106, 36, 0.2);
+      border-color: rgba(249, 106, 36, 0.55);
+      color: #ffffff;
+    }
+
+    /* POPUP PERSONALIZADO ALVO02FIT (CONFIRMAÇÃO & AVISOS) */
+    .alvo-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 2, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .alvo-dialog-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .alvo-dialog-card {
+      width: 100%;
+      max-width: 404px;
+      background: linear-gradient(165deg, #1d0e09 0%, #110604 100%);
+      border: 1px solid rgba(249, 106, 36, 0.34);
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 42px rgba(249, 106, 36, 0.14);
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .alvo-dialog-backdrop.is-open .alvo-dialog-card {
+      transform: scale(1) translateY(0);
+    }
+    .alvo-dialog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--dialog-accent, linear-gradient(90deg, #ff7e36, #f15a24));
+    }
+
+    .alvo-dialog-card.variant-danger {
+      --dialog-accent: linear-gradient(90deg, #f87171, #ef4444);
+      border-color: rgba(239, 68, 68, 0.42);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 38px rgba(239, 68, 68, 0.16);
+    }
+    .alvo-dialog-card.variant-success {
+      --dialog-accent: linear-gradient(90deg, #4ade80, #16a34a);
+      border-color: rgba(34, 197, 94, 0.42);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.88), 0 0 38px rgba(34, 197, 94, 0.16);
+    }
+    .alvo-dialog-card.variant-warning {
+      --dialog-accent: linear-gradient(90deg, #fbbf24, #f96a24);
+      border-color: rgba(249, 106, 36, 0.45);
+    }
+
+    .alvo-dialog-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .alvo-dialog-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-brand-dot {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-brand-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .alvo-dialog-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(249, 106, 36, 0.13);
+      border: 1px solid rgba(249, 106, 36, 0.35);
+      color: var(--primary);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-icon {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #f87171;
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-icon {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #4ade80;
+    }
+
+    .alvo-dialog-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .alvo-dialog-message {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .alvo-dialog-message strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .alvo-dialog-detail {
+      display: none;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .alvo-dialog-detail.has-content {
+      display: block;
+    }
+
+    .alvo-dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .alvo-dialog-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .alvo-dialog-btn-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+    .alvo-dialog-btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #ff7e36 0%, #f15a24 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(249, 106, 36, 0.36);
+    }
+    .alvo-dialog-btn-confirm:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 24px rgba(249, 106, 36, 0.52);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.34);
+    }
+    .alvo-dialog-card.variant-danger .alvo-dialog-btn-confirm:hover {
+      box-shadow: 0 9px 24px rgba(239, 68, 68, 0.52);
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-btn-confirm {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.34);
+    }
+    .alvo-dialog-card.variant-success .alvo-dialog-btn-confirm:hover {
+      box-shadow: 0 9px 24px rgba(34, 197, 94, 0.52);
+    }
+
+    /* DROPDOWN PERSONALIZADO DE STATUS NA TABELA */
+    .status-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 150px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .status-dropdown-btn:hover,
+    .status-dropdown-btn.is-open {
+      background: #1a0e09;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(249, 106, 36, 0.22);
+    }
+    .status-dropdown-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .status-dropdown-chevron {
+      color: var(--primary);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .status-dropdown-btn.is-open .status-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .status-dot-sm {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-pendente { background: #facc15; box-shadow: 0 0 7px rgba(250, 204, 21, 0.7); }
+    .dot-confirmado { background: #4ade80; box-shadow: 0 0 7px rgba(74, 222, 128, 0.7); }
+    .dot-concluido { background: #38bdf8; box-shadow: 0 0 7px rgba(56, 189, 248, 0.7); }
+    .dot-faltou { background: #fb923c; box-shadow: 0 0 7px rgba(251, 146, 60, 0.7); }
+    .dot-cancelado { background: #f87171; box-shadow: 0 0 7px rgba(248, 113, 113, 0.7); }
+
+    .status-floating-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 184px;
+      background: linear-gradient(165deg, #21100a 0%, #140805 100%);
+      border: 1px solid rgba(249, 106, 36, 0.44);
+      border-radius: 13px;
+      padding: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 24px rgba(249, 106, 36, 0.16);
+      z-index: 99990;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px) scale(0.97);
+      transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.16s ease;
+    }
+    .status-floating-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .status-floating-header {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      padding: 4px 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 4px;
+    }
+    .status-menu-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .status-menu-opt:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+    .status-menu-opt.is-selected {
+      background: rgba(249, 106, 36, 0.16);
+      border-color: rgba(249, 106, 36, 0.36);
+      color: #ffffff;
+    }
+    .status-menu-opt-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-menu-check {
+      color: var(--primary);
+      opacity: 0;
+    }
+    .status-menu-opt.is-selected .status-menu-check {
+      opacity: 1;
+    }
+
     .kpi-number {
       font-family: 'Anton', sans-serif;
       font-size: 38px;
@@ -510,6 +1106,8 @@
       padding: 20px;
       margin-bottom: 24px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 25;
     }
 
     .toolbar-row-top {
@@ -1168,6 +1766,14 @@
       }
       .form-row {
         grid-template-columns: 1fr;
+      }
+      .kpi-period-menu {
+        right: 0;
+        max-width: calc(100vw - 28px);
+      }
+      .toolbar-cal-popover {
+        left: 0;
+        max-width: calc(100vw - 36px);
       }
     }
 
@@ -1919,7 +2525,7 @@
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
             </button>
-            <div class="kpi-period-menu" id="kpi-period-menu" role="menu">
+            <div class="kpi-period-menu" id="kpi-period-menu" role="menu" onclick="event.stopPropagation()">
               <div class="kpi-period-menu-header">Visualizar Aulas</div>
               <button type="button" class="kpi-period-option is-active" data-period="day" onclick="selectKpiPeriod('day')" role="menuitem">
                 <span class="kpi-period-opt-left">
@@ -1942,6 +2548,21 @@
                 </span>
                 <span class="kpi-period-opt-count" id="opt-count-month">0</span>
               </button>
+              <div class="kpi-period-divider"></div>
+              <button type="button" class="kpi-period-option" data-period="custom" id="kpi-opt-custom" onclick="toggleKpiCustomCalendar(event)" role="menuitem">
+                <span class="kpi-period-opt-left">
+                  <span class="kpi-period-opt-dot"></span>
+                  <span id="opt-label-custom">Dia Específico</span>
+                </span>
+                <span class="kpi-period-opt-count" id="opt-count-custom" style="display:inline-flex;align-items:center;justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </span>
+              </button>
+
+              <!-- Mini calendário embutido para escolher dia específico no Card KPI -->
+              <div class="kpi-inline-calendar-wrap" id="kpi-inline-calendar-wrap">
+                <div id="kpi-mini-cal-mount"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -2009,7 +2630,7 @@
       <div class="toolbar-row-filters">
         <div class="filters-group">
           <!-- Filtro de Data -->
-          <div style="display: flex; align-items: center; gap: 6px;">
+          <div class="period-filter-wrap" id="period-filter-wrap">
             <span class="filter-label">Período:</span>
             <select id="filter-date" class="filter-select" onchange="onDateFilterChange()">
               <option value="all">Todas as Datas</option>
@@ -2017,7 +2638,21 @@
               <option value="tomorrow">Amanhã</option>
               <option value="week">Esta Semana</option>
               <option value="month">Este Mês</option>
+              <option value="custom" id="filter-date-custom-opt" hidden>Dia Específico</option>
             </select>
+            <button type="button" class="toolbar-cal-btn" id="toolbar-cal-btn" onclick="toggleToolbarCalendar(event)" title="Escolher um dia específico no calendário" aria-haspopup="true" aria-expanded="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="toolbar-cal-date-label" id="toolbar-cal-date-label"></span>
+              <span class="toolbar-cal-clear" id="toolbar-cal-clear" onclick="clearCustomDateFilter(event)" title="Limpar dia específico">&times;</span>
+            </button>
+            <div class="toolbar-cal-popover" id="toolbar-cal-popover" onclick="event.stopPropagation()">
+              <div id="toolbar-mini-cal-mount"></div>
+            </div>
           </div>
 
           <!-- Filtro de Modalidade -->
@@ -2433,6 +3068,29 @@
     </div>
   </div>
 
+  <!-- Menu Flutuante Personalizado de Status do Agendamento -->
+  <div class="status-floating-menu" id="status-floating-menu" role="menu" onclick="event.stopPropagation()"></div>
+
+  <!-- ========================================================
+       POPUP PERSONALIZADO ALVO02FIT (CONFIRMAÇÕES E AVISOS)
+       ======================================================== -->
+  <div class="alvo-dialog-backdrop" id="alvo-dialog-modal" onclick="handleAlvoDialogBackdropClick(event)">
+    <div class="alvo-dialog-card" id="alvo-dialog-card" role="dialog" aria-modal="true" aria-labelledby="alvo-dialog-title">
+      <div class="alvo-dialog-brand">
+        <span class="alvo-dialog-brand-dot"></span>
+        <span>Alvo02Fit • Painel</span>
+      </div>
+      <div class="alvo-dialog-icon" id="alvo-dialog-icon"></div>
+      <h3 class="alvo-dialog-title" id="alvo-dialog-title">Confirmar ação</h3>
+      <p class="alvo-dialog-message" id="alvo-dialog-message"></p>
+      <div class="alvo-dialog-detail" id="alvo-dialog-detail"></div>
+      <div class="alvo-dialog-actions">
+        <button type="button" class="alvo-dialog-btn alvo-dialog-btn-cancel" id="alvo-dialog-cancel" onclick="resolveAlvoDialog(false)">Cancelar</button>
+        <button type="button" class="alvo-dialog-btn alvo-dialog-btn-confirm" id="alvo-dialog-confirm" onclick="resolveAlvoDialog(true)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Container de Notificações Toast -->
   <div class="toast-container" id="toast-container"></div>
 
@@ -2448,8 +3106,93 @@
     let panelUsers = [];
     let revealedPasswordIds = new Set();
     let currentSelectedStudentId = null;
-    let selectedKpiPeriod = "day"; // "day" | "week" | "month"
+    let selectedKpiPeriod = "day"; // "day" | "week" | "month" | "custom"
+    let selectedCustomDate = null; // "YYYY-MM-DD" | null
     let dashboardInitialized = false;
+    let alvoDialogResolver = null;
+    const _initNow = new Date();
+    const miniCalState = {
+      toolbar: { year: _initNow.getFullYear(), month: _initNow.getMonth() },
+      kpi: { year: _initNow.getFullYear(), month: _initNow.getMonth() }
+    };
+
+    const DIALOG_ICONS = {
+      danger: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>',
+      success: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+      warning: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+      info: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>'
+    };
+
+    function showAlvoDialog(opts = {}) {
+      return new Promise(resolve => {
+        if (alvoDialogResolver) {
+          alvoDialogResolver(false);
+          alvoDialogResolver = null;
+        }
+        alvoDialogResolver = resolve;
+
+        const backdrop = document.getElementById("alvo-dialog-modal");
+        const card = document.getElementById("alvo-dialog-card");
+        const iconEl = document.getElementById("alvo-dialog-icon");
+        const titleEl = document.getElementById("alvo-dialog-title");
+        const msgEl = document.getElementById("alvo-dialog-message");
+        const detailEl = document.getElementById("alvo-dialog-detail");
+        const cancelBtn = document.getElementById("alvo-dialog-cancel");
+        const confirmBtn = document.getElementById("alvo-dialog-confirm");
+
+        const variant = opts.variant || "warning";
+        card.className = "alvo-dialog-card variant-" + variant;
+        iconEl.innerHTML = DIALOG_ICONS[variant] || DIALOG_ICONS.warning;
+        titleEl.innerText = opts.title || "Confirmar ação";
+        msgEl.innerHTML = opts.messageHtml || escapeHtml(opts.message || "");
+
+        if (opts.detailHtml) {
+          detailEl.innerHTML = opts.detailHtml;
+          detailEl.classList.add("has-content");
+        } else {
+          detailEl.innerHTML = "";
+          detailEl.classList.remove("has-content");
+        }
+
+        const showCancel = opts.showCancel !== false;
+        cancelBtn.style.display = showCancel ? "inline-flex" : "none";
+        cancelBtn.innerText = opts.cancelText || "Cancelar";
+        confirmBtn.innerText = opts.confirmText || "Confirmar";
+
+        backdrop.classList.add("is-open");
+        setTimeout(() => confirmBtn.focus(), 40);
+      });
+    }
+
+    function showAlvoConfirm(opts) {
+      return showAlvoDialog({ ...opts, showCancel: true });
+    }
+
+    function showAlvoAlert(message, title = "Atenção", variant = "warning") {
+      return showAlvoDialog({
+        variant,
+        title,
+        message,
+        confirmText: "Entendi",
+        showCancel: false
+      });
+    }
+
+    function resolveAlvoDialog(result) {
+      const backdrop = document.getElementById("alvo-dialog-modal");
+      if (backdrop) backdrop.classList.remove("is-open");
+      if (alvoDialogResolver) {
+        const fn = alvoDialogResolver;
+        alvoDialogResolver = null;
+        fn(!!result);
+      }
+    }
+
+    function handleAlvoDialogBackdropClick(event) {
+      if (event.target && event.target.id === "alvo-dialog-modal") {
+        resolveAlvoDialog(false);
+      }
+    }
 
     const EYE_OPEN_SVG = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
     const EYE_CLOSED_SVG = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
@@ -2767,23 +3510,23 @@
       const role = document.getElementById("new-user-role").value;
 
       if (!name || !username || !password) {
-        alert("Preencha o nome, login e senha do usuário.");
+        showAlvoAlert("Preencha o nome, login e senha do usuário.", "Campos Obrigatórios");
         return;
       }
       if (/\s/.test(username)) {
-        alert("O login não pode conter espaços. Ex: carla ou recepcao01");
+        showAlvoAlert("O login não pode conter espaços. Ex: carla ou recepcao01", "Login Inválido");
         document.getElementById("new-user-login").focus();
         return;
       }
       if (password.length < 3) {
-        alert("A senha deve ter pelo menos 3 caracteres.");
+        showAlvoAlert("A senha deve ter pelo menos 3 caracteres.", "Senha Muito Curta");
         document.getElementById("new-user-pass").focus();
         return;
       }
 
       const exists = panelUsers.some(u => u.username.toLowerCase() === username.toLowerCase());
       if (exists) {
-        alert(`O login "${username}" já está em uso. Escolha outro login.`);
+        showAlvoAlert(`O login "${username}" já está em uso. Escolha outro login.`, "Login Indisponível");
         document.getElementById("new-user-login").focus();
         return;
       }
@@ -2860,21 +3603,21 @@
       const role = user.isMaster ? "Administrador" : document.getElementById("edit-user-role").value;
 
       if (!name || !username || !password) {
-        alert("Preencha todos os campos obrigatórios.");
+        showAlvoAlert("Preencha todos os campos obrigatórios.", "Campos Obrigatórios");
         return;
       }
       if (/\s/.test(username)) {
-        alert("O login não pode conter espaços.");
+        showAlvoAlert("O login não pode conter espaços.", "Login Inválido");
         return;
       }
       if (password.length < 3) {
-        alert("A senha deve ter pelo menos 3 caracteres.");
+        showAlvoAlert("A senha deve ter pelo menos 3 caracteres.", "Senha Muito Curta");
         return;
       }
 
       const duplicate = panelUsers.some(u => u.id !== userId && u.username.toLowerCase() === username.toLowerCase());
       if (duplicate) {
-        alert(`O login "${username}" já está em uso por outro usuário.`);
+        showAlvoAlert(`O login "${username}" já está em uso por outro usuário.`, "Login Indisponível");
         return;
       }
 
@@ -2901,18 +3644,27 @@
       showToast(`Dados e senha de "${user.username}" atualizados!`);
     }
 
-    function deletePanelUser(userId) {
+    async function deletePanelUser(userId) {
       if (!isCurrentUserAdmin()) return;
       const user = panelUsers.find(u => u.id === userId);
       if (!user || user.isMaster) return;
 
       const current = getCurrentLoggedUser();
       if (current && current.id === user.id) {
-        alert("Você não pode excluir o usuário que está logado no momento.");
+        showAlvoAlert("Você não pode excluir o usuário que está logado no momento.", "Ação Bloqueada");
         return;
       }
 
-      if (confirm(`Tem certeza que deseja excluir o acesso de "${user.name}" (login: ${user.username})?`)) {
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Excluir Usuário",
+        messageHtml: `Tem certeza que deseja remover o acesso de <strong>${escapeHtml(user.name)}</strong>?`,
+        detailHtml: `Login: <strong>${escapeHtml(user.username)}</strong> • Perfil: ${escapeHtml(user.role)}`,
+        confirmText: "Excluir Acesso",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
         panelUsers = panelUsers.filter(u => u.id !== userId);
         revealedPasswordIds.delete(userId);
         savePanelUsers();
@@ -2966,18 +3718,43 @@
         }
       });
 
-      // Fecha a box de seleção de período ou modais ao clicar fora ou pressionar ESC
+      // Fecha a box de seleção de período, mini calendário, menu de status ou modais ao clicar fora ou pressionar ESC
       document.addEventListener("click", function (e) {
         const card = document.getElementById("kpi-period-card");
         if (card && card.classList.contains("dropdown-open") && !card.contains(e.target)) {
           closePeriodDropdown();
         }
+        const periodWrap = document.getElementById("period-filter-wrap");
+        if (periodWrap && periodWrap.classList.contains("cal-open") && !periodWrap.contains(e.target)) {
+          closeToolbarCalendar();
+        }
+        const statusMenu = document.getElementById("status-floating-menu");
+        if (statusMenu && statusMenu.classList.contains("is-open") && !statusMenu.contains(e.target)) {
+          closeStatusDropdown();
+        }
+      });
+
+      window.addEventListener("scroll", function () {
+        closeStatusDropdown();
+      }, true);
+
+      window.addEventListener("resize", function () {
+        closeStatusDropdown();
       });
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          const dialogBackdrop = document.getElementById("alvo-dialog-modal");
+          if (dialogBackdrop && dialogBackdrop.classList.contains("is-open")) {
+            resolveAlvoDialog(false);
+            return;
+          }
+          closeStatusDropdown();
           closePeriodDropdown();
+          closeToolbarCalendar();
           closeEditUserModal();
+          closeDetailsModal();
+          closeNewBookingModal();
         }
       });
     });
@@ -3216,7 +3993,204 @@
       applyFilters();
     }
 
-    // Contadores de período (Dia, Semana, Mês)
+    // Utilitários de data curta e Mini Calendário compartilhado
+    function formatShortDayMonth(dateIso) {
+      if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return "";
+      const parts = dateIso.split("-");
+      return `${parts[2]}/${parts[1]}`;
+    }
+
+    function getBookingCountsByDate() {
+      const map = {};
+      allBookings.forEach(b => {
+        if (b.dateIso) {
+          map[b.dateIso] = (map[b.dateIso] || 0) + 1;
+        }
+      });
+      return map;
+    }
+
+    function syncMiniCalMonthToDate(targetKey, dateIso) {
+      if (dateIso && /^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+        const parts = dateIso.split("-");
+        miniCalState[targetKey] = {
+          year: parseInt(parts[0], 10),
+          month: parseInt(parts[1], 10) - 1
+        };
+      } else {
+        const now = new Date();
+        miniCalState[targetKey] = { year: now.getFullYear(), month: now.getMonth() };
+      }
+    }
+
+    function renderMiniCalendar(targetKey) {
+      const mountId = targetKey === "kpi" ? "kpi-mini-cal-mount" : "toolbar-mini-cal-mount";
+      const mount = document.getElementById(mountId);
+      if (!mount) return;
+
+      const state = miniCalState[targetKey];
+      const year = state.year;
+      const month = state.month;
+      const monthNames = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ];
+      const weekdays = ["D", "S", "T", "Q", "Q", "S", "S"];
+
+      const todayIso = getLocalIsoDate(new Date());
+      const countsByDate = getBookingCountsByDate();
+
+      const firstDayOfMonth = new Date(year, month, 1);
+      const startWeekday = firstDayOfMonth.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+      const cells = [];
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const d = new Date(year, month - 1, daysInPrevMonth - i);
+        cells.push({ dateIso: getLocalIsoDate(d), day: d.getDate(), outside: true });
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(year, month, day);
+        cells.push({ dateIso: getLocalIsoDate(d), day, outside: false });
+      }
+      const remaining = (7 - (cells.length % 7)) % 7;
+      for (let i = 1; i <= remaining; i++) {
+        const d = new Date(year, month + 1, i);
+        cells.push({ dateIso: getLocalIsoDate(d), day: d.getDate(), outside: true });
+      }
+
+      const dayButtonsHtml = cells.map(c => {
+        const count = countsByDate[c.dateIso] || 0;
+        const classes = ["mini-cal-day"];
+        if (c.outside) classes.push("is-outside");
+        if (c.dateIso === todayIso) classes.push("is-today");
+        if (selectedCustomDate === c.dateIso) classes.push("is-selected");
+        if (count > 0) classes.push("has-bookings");
+        const title = count > 0
+          ? `${formatShortDayMonth(c.dateIso)} • ${count} ${count === 1 ? "aula agendada" : "aulas agendadas"}`
+          : `${formatShortDayMonth(c.dateIso)} • Nenhuma aula agendada`;
+        return `<button type="button" class="${classes.join(" ")}" onclick="selectSpecificDate('${c.dateIso}', event)" title="${title}">${c.day}</button>`;
+      }).join("");
+
+      mount.innerHTML = `
+        <div class="mini-cal-header">
+          <button type="button" class="mini-cal-nav-btn" onclick="changeMiniCalMonth('${targetKey}', -1, event)" aria-label="Mês anterior" title="Mês anterior">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span class="mini-cal-month-label">${monthNames[month]} ${year}</span>
+          <button type="button" class="mini-cal-nav-btn" onclick="changeMiniCalMonth('${targetKey}', 1, event)" aria-label="Próximo mês" title="Próximo mês">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="mini-cal-weekdays">
+          ${weekdays.map(w => `<span class="mini-cal-weekday">${w}</span>`).join("")}
+        </div>
+        <div class="mini-cal-grid">
+          ${dayButtonsHtml}
+        </div>
+        <div class="mini-cal-footer">
+          <span class="mini-cal-legend">
+            <span class="mini-cal-legend-dot"></span>
+            Com aulas
+          </span>
+          <button type="button" class="mini-cal-quick-btn" onclick="selectSpecificDate('${todayIso}', event)">Hoje</button>
+        </div>
+      `;
+    }
+
+    function changeMiniCalMonth(targetKey, delta, event) {
+      if (event) event.stopPropagation();
+      const state = miniCalState[targetKey];
+      const next = new Date(state.year, state.month + delta, 1);
+      miniCalState[targetKey] = { year: next.getFullYear(), month: next.getMonth() };
+      renderMiniCalendar(targetKey);
+    }
+
+    function toggleToolbarCalendar(event) {
+      if (event) event.stopPropagation();
+      const wrap = document.getElementById("period-filter-wrap");
+      const btn = document.getElementById("toolbar-cal-btn");
+      if (!wrap || !btn) return;
+      const willOpen = !wrap.classList.contains("cal-open");
+      if (willOpen) {
+        closePeriodDropdown();
+        syncMiniCalMonthToDate("toolbar", selectedCustomDate);
+        renderMiniCalendar("toolbar");
+      }
+      wrap.classList.toggle("cal-open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    function closeToolbarCalendar() {
+      const wrap = document.getElementById("period-filter-wrap");
+      const btn = document.getElementById("toolbar-cal-btn");
+      if (wrap) wrap.classList.remove("cal-open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleKpiCustomCalendar(event) {
+      if (event) event.stopPropagation();
+      const wrap = document.getElementById("kpi-inline-calendar-wrap");
+      const menu = document.getElementById("kpi-period-menu");
+      if (!wrap || !menu) return;
+      const willOpen = !wrap.classList.contains("is-open");
+      if (willOpen) {
+        syncMiniCalMonthToDate("kpi", selectedCustomDate);
+        renderMiniCalendar("kpi");
+      }
+      wrap.classList.toggle("is-open", willOpen);
+      menu.classList.toggle("has-calendar-open", willOpen);
+    }
+
+    function updateToolbarCalendarButtonUI() {
+      const btn = document.getElementById("toolbar-cal-btn");
+      const label = document.getElementById("toolbar-cal-date-label");
+      const customOpt = document.getElementById("filter-date-custom-opt");
+      if (!btn || !label || !customOpt) return;
+
+      if (selectedCustomDate) {
+        const shortStr = formatShortDayMonth(selectedCustomDate);
+        btn.classList.add("has-date");
+        label.innerText = shortStr;
+        customOpt.hidden = false;
+        customOpt.textContent = `Dia ${shortStr}`;
+      } else {
+        btn.classList.remove("has-date");
+        label.innerText = "";
+        customOpt.hidden = true;
+        customOpt.textContent = "Dia Específico";
+      }
+    }
+
+    function selectSpecificDate(dateIso, event) {
+      if (event) event.stopPropagation();
+      selectedCustomDate = dateIso;
+      selectedKpiPeriod = "custom";
+
+      updateToolbarCalendarButtonUI();
+      const filterDateEl = document.getElementById("filter-date");
+      if (filterDateEl) filterDateEl.value = "custom";
+
+      updateKPIs();
+      applyFilters();
+      closeToolbarCalendar();
+      closePeriodDropdown();
+    }
+
+    function clearCustomDateFilter(event) {
+      if (event) event.stopPropagation();
+      selectedCustomDate = null;
+      selectedKpiPeriod = "day";
+      updateToolbarCalendarButtonUI();
+      const filterDateEl = document.getElementById("filter-date");
+      if (filterDateEl) filterDateEl.value = "today";
+      closeToolbarCalendar();
+      updateKPIs();
+      applyFilters();
+    }
+
+    // Contadores de período (Dia, Semana, Mês, Dia Específico)
     function getPeriodCounts() {
       const today = new Date();
       const todayIso = getLocalIsoDate(today);
@@ -3230,8 +4204,11 @@
       const dayCount = allBookings.filter(b => b.dateIso === todayIso).length;
       const weekCount = allBookings.filter(b => b.dateIso >= todayIso && b.dateIso <= nextWeekIso).length;
       const monthCount = allBookings.filter(b => (b.dateIso || "").startsWith(currentYearMonth)).length;
+      const customCount = selectedCustomDate
+        ? allBookings.filter(b => b.dateIso === selectedCustomDate).length
+        : 0;
 
-      return { dayCount, weekCount, monthCount };
+      return { dayCount, weekCount, monthCount, customCount };
     }
 
     // Controle da Box Seletora de Período no Card KPI
@@ -3239,19 +4216,37 @@
       if (event) event.stopPropagation();
       const card = document.getElementById("kpi-period-card");
       const btn = document.getElementById("kpi-period-btn");
-      const isOpen = card.classList.toggle("dropdown-open");
-      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      const willOpen = !card.classList.contains("dropdown-open");
+      if (willOpen) {
+        closeToolbarCalendar();
+        const inlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+        const menu = document.getElementById("kpi-period-menu");
+        if (selectedKpiPeriod === "custom" && inlineWrap && menu) {
+          syncMiniCalMonthToDate("kpi", selectedCustomDate);
+          renderMiniCalendar("kpi");
+          inlineWrap.classList.add("is-open");
+          menu.classList.add("has-calendar-open");
+        }
+      }
+      card.classList.toggle("dropdown-open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
     }
 
     function closePeriodDropdown() {
       const card = document.getElementById("kpi-period-card");
       const btn = document.getElementById("kpi-period-btn");
+      const inlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+      const menu = document.getElementById("kpi-period-menu");
       if (card) card.classList.remove("dropdown-open");
       if (btn) btn.setAttribute("aria-expanded", "false");
+      if (inlineWrap) inlineWrap.classList.remove("is-open");
+      if (menu) menu.classList.remove("has-calendar-open");
     }
 
     function selectKpiPeriod(period) {
       selectedKpiPeriod = period;
+      selectedCustomDate = null;
+      updateToolbarCalendarButtonUI();
 
       // Sincroniza o filtro de período da tabela para exibir as aulas escolhidas
       const filterDateEl = document.getElementById("filter-date");
@@ -3266,23 +4261,45 @@
 
     function onDateFilterChange() {
       const val = document.getElementById("filter-date").value;
+      if (val !== "custom") {
+        selectedCustomDate = null;
+        updateToolbarCalendarButtonUI();
+      }
       if (val === "today") selectedKpiPeriod = "day";
       else if (val === "week") selectedKpiPeriod = "week";
       else if (val === "month") selectedKpiPeriod = "month";
+      else if (val === "custom" && selectedCustomDate) selectedKpiPeriod = "custom";
+      else if (selectedKpiPeriod === "custom") selectedKpiPeriod = "day";
+
       updateKPIs();
       applyFilters();
     }
 
     // Atualiza os cartões de indicadores
     function updateKPIs() {
-      const { dayCount, weekCount, monthCount } = getPeriodCounts();
+      const { dayCount, weekCount, monthCount, customCount } = getPeriodCounts();
 
       const total = allBookings.length;
       const pendingCount = allBookings.filter(b => b.status === "Pendente").length;
       const confirmedCount = allBookings.filter(b => b.status === "Confirmado").length;
       const doneCount = allBookings.filter(b => b.status === "Concluído").length;
 
-      // Atualiza o Card de Período (Dia / Semana / Mês)
+      const todayIso = getLocalIsoDate(new Date());
+      const tomorrowObj = new Date();
+      tomorrowObj.setDate(tomorrowObj.getDate() + 1);
+      const tomorrowIso = getLocalIsoDate(tomorrowObj);
+
+      let customTitle = "Dia Específico";
+      let customSub = "Escolha um dia no calendário";
+      if (selectedCustomDate) {
+        const shortStr = formatShortDayMonth(selectedCustomDate);
+        if (selectedCustomDate === todayIso) customTitle = "Aulas de Hoje";
+        else if (selectedCustomDate === tomorrowIso) customTitle = "Aulas de Amanhã";
+        else customTitle = `Aulas de ${shortStr}`;
+        customSub = `Agendamentos para ${formatWeekdayDate(selectedCustomDate)}`;
+      }
+
+      // Atualiza o Card de Período (Dia / Semana / Mês / Dia Específico)
       const periodConfig = {
         day: {
           title: "Aulas de Hoje",
@@ -3298,6 +4315,11 @@
           title: "Aulas do Mês",
           count: monthCount,
           sub: "Agendamentos no mês atual"
+        },
+        custom: {
+          title: customTitle,
+          count: customCount,
+          sub: customSub
         }
       };
 
@@ -3311,9 +4333,31 @@
       document.getElementById("opt-count-week").innerText = weekCount;
       document.getElementById("opt-count-month").innerText = monthCount;
 
+      const optLabelCustom = document.getElementById("opt-label-custom");
+      const optCountCustom = document.getElementById("opt-count-custom");
+      if (optLabelCustom && optCountCustom) {
+        if (selectedCustomDate) {
+          optLabelCustom.innerText = `Dia ${formatShortDayMonth(selectedCustomDate)}`;
+          optCountCustom.innerText = customCount;
+        } else {
+          optLabelCustom.innerText = "Dia Específico";
+          optCountCustom.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
+        }
+      }
+
       document.querySelectorAll(".kpi-period-option").forEach(btn => {
         btn.classList.toggle("is-active", btn.getAttribute("data-period") === selectedKpiPeriod);
       });
+
+      // Mantém os pontinhos de dias com aulas atualizados caso algum calendário esteja aberto
+      const toolbarWrap = document.getElementById("period-filter-wrap");
+      if (toolbarWrap && toolbarWrap.classList.contains("cal-open")) {
+        renderMiniCalendar("toolbar");
+      }
+      const kpiInlineWrap = document.getElementById("kpi-inline-calendar-wrap");
+      if (kpiInlineWrap && kpiInlineWrap.classList.contains("is-open")) {
+        renderMiniCalendar("kpi");
+      }
 
       document.getElementById("kpi-total").innerText = total;
       const tabBookingsBadge = document.getElementById("tab-count-bookings");
@@ -3362,6 +4406,8 @@
           if (b.dateIso < todayIso || b.dateIso > nextWeekIso) return false;
         } else if (dateFilter === "month") {
           if (!(b.dateIso || "").startsWith(currentYearMonth)) return false;
+        } else if (dateFilter === "custom" && selectedCustomDate) {
+          if (b.dateIso !== selectedCustomDate) return false;
         }
 
         // Filtro de Modalidade
@@ -3450,15 +4496,17 @@
               </div>
             </td>
 
-            <!-- Status (Dropdown interativo) -->
+            <!-- Status (Dropdown personalizado exclusivo Alvo02Fit) -->
             <td>
-              <select class="filter-select" style="font-size: 11px; font-weight: 700; padding: 6px 26px 6px 10px;" onchange="changeStatus('${b.id}', this.value)">
-                <option value="Pendente" ${b.status === "Pendente" ? "selected" : ""}>🟡 Pendente</option>
-                <option value="Confirmado" ${b.status === "Confirmado" ? "selected" : ""}>🟢 Confirmado</option>
-                <option value="Concluído" ${b.status === "Concluído" ? "selected" : ""}>🔵 Concluído</option>
-                <option value="Não Compareceu" ${b.status === "Não Compareceu" ? "selected" : ""}>🟠 Não Compareceu</option>
-                <option value="Cancelado" ${b.status === "Cancelado" ? "selected" : ""}>🔴 Cancelado</option>
-              </select>
+              <button type="button" class="status-dropdown-btn" data-booking-id="${b.id}" onclick="toggleStatusDropdown('${b.id}', this, event)" aria-haspopup="true" aria-expanded="false" title="Alterar status do agendamento">
+                <span class="status-dropdown-btn-left">
+                  <span class="status-dot-sm ${getStatusDotClass(b.status)}"></span>
+                  <span>${escapeHtml(b.status || 'Pendente')}</span>
+                </span>
+                <svg class="status-dropdown-chevron" width="11" height="11" viewBox="0 0 10 6" fill="none">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </td>
 
             <!-- Ações -->
@@ -3516,6 +4564,102 @@
       return "status-pendente";
     }
 
+    function getStatusDotClass(status) {
+      if (status === "Confirmado") return "dot-confirmado";
+      if (status === "Concluído") return "dot-concluido";
+      if (status === "Não Compareceu") return "dot-faltou";
+      if (status === "Cancelado") return "dot-cancelado";
+      return "dot-pendente";
+    }
+
+    const STATUS_OPTIONS = [
+      { value: "Pendente", label: "Pendente", dotClass: "dot-pendente" },
+      { value: "Confirmado", label: "Confirmado", dotClass: "dot-confirmado" },
+      { value: "Concluído", label: "Concluído", dotClass: "dot-concluido" },
+      { value: "Não Compareceu", label: "Não Compareceu", dotClass: "dot-faltou" },
+      { value: "Cancelado", label: "Cancelado", dotClass: "dot-cancelado" }
+    ];
+
+    let activeStatusTriggerBtn = null;
+    let activeStatusBookingId = null;
+
+    function toggleStatusDropdown(bookingId, btnEl, event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById("status-floating-menu");
+      if (!menu || !btnEl) return;
+
+      const isSameOpen = menu.classList.contains("is-open") && activeStatusBookingId === bookingId;
+      closeStatusDropdown();
+      if (isSameOpen) return;
+
+      closePeriodDropdown();
+      closeToolbarCalendar();
+
+      const item = allBookings.find(b => b.id === bookingId);
+      if (!item) return;
+
+      activeStatusBookingId = bookingId;
+      activeStatusTriggerBtn = btnEl;
+      btnEl.classList.add("is-open");
+      btnEl.setAttribute("aria-expanded", "true");
+
+      menu.innerHTML = `
+        <div class="status-floating-header">Alterar Status</div>
+        ${STATUS_OPTIONS.map(opt => {
+          const isSelected = (item.status || "Pendente") === opt.value;
+          return `
+            <button type="button" class="status-menu-opt ${isSelected ? "is-selected" : ""}" onclick="selectStatusOption('${bookingId}', '${opt.value}', event)" role="menuitem">
+              <span class="status-menu-opt-left">
+                <span class="status-dot-sm ${opt.dotClass}"></span>
+                <span>${opt.label}</span>
+              </span>
+              <svg class="status-menu-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          `;
+        }).join("")}
+      `;
+
+      // Posicionamento inteligente relativo ao botão (nunca cortado por overflow da tabela)
+      menu.style.visibility = "hidden";
+      menu.classList.add("is-open");
+      const btnRect = btnEl.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = btnRect.left;
+      if (left + menuRect.width > vw - 12) {
+        left = Math.max(12, btnRect.right - menuRect.width);
+      }
+      let top = btnRect.bottom + 6;
+      if (top + menuRect.height > vh - 12) {
+        top = Math.max(12, btnRect.top - menuRect.height - 6);
+      }
+
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+      menu.style.visibility = "";
+    }
+
+    function closeStatusDropdown() {
+      const menu = document.getElementById("status-floating-menu");
+      if (menu) menu.classList.remove("is-open");
+      if (activeStatusTriggerBtn) {
+        activeStatusTriggerBtn.classList.remove("is-open");
+        activeStatusTriggerBtn.setAttribute("aria-expanded", "false");
+        activeStatusTriggerBtn = null;
+      }
+      activeStatusBookingId = null;
+    }
+
+    function selectStatusOption(bookingId, newStatus, event) {
+      if (event) event.stopPropagation();
+      closeStatusDropdown();
+      changeStatus(bookingId, newStatus);
+    }
+
     function getTimePeriod(time) {
       if (!time) return "Tarde";
       const hour = parseInt(time.split(":")[0], 10);
@@ -3560,24 +4704,45 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
       if (!item) return;
       item.status = newStatus;
       saveBookings();
-      updateKPIs();
+      renderDashboard();
       showToast(`Status de ${item.name} atualizado para ${newStatus}!`);
     }
 
-    function quickCheckIn(id) {
+    async function quickCheckIn(id) {
       const item = allBookings.find(b => b.id === id);
       if (!item) return;
+
+      const confirmed = await showAlvoConfirm({
+        variant: "success",
+        title: "Confirmar Presença",
+        messageHtml: `Deseja confirmar a presença de <strong>${escapeHtml(item.name)}</strong> na aula experimental?`,
+        detailHtml: `<strong>${escapeHtml(item.modality)}</strong> • ${escapeHtml(formatWeekdayDate(item.dateIso, item.dateDisplay))} às ${escapeHtml(item.time)}`,
+        confirmText: "Confirmar Aula",
+        cancelText: "Cancelar"
+      });
+
+      if (!confirmed) return;
+
       item.status = "Concluído";
       saveBookings();
       renderDashboard();
       showToast(`✅ Presença de ${item.name} confirmada com sucesso!`);
     }
 
-    function deleteBooking(id) {
+    async function deleteBooking(id) {
       const item = allBookings.find(b => b.id === id);
       if (!item) return;
 
-      if (confirm(`Tem certeza que deseja excluir o agendamento de "${item.name}"?`)) {
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Excluir Agendamento",
+        messageHtml: `Tem certeza que deseja excluir o agendamento de <strong>${escapeHtml(item.name)}</strong>?`,
+        detailHtml: `<strong>${escapeHtml(item.modality)}</strong> • ${escapeHtml(formatWeekdayDate(item.dateIso, item.dateDisplay))} às ${escapeHtml(item.time)}`,
+        confirmText: "Excluir",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
         allBookings = allBookings.filter(b => b.id !== id);
         saveBookings();
         renderDashboard();
@@ -3586,10 +4751,15 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
     }
 
     function resetFilters() {
+      selectedCustomDate = null;
+      if (selectedKpiPeriod === "custom") selectedKpiPeriod = "day";
+      updateToolbarCalendarButtonUI();
+      closeToolbarCalendar();
       document.getElementById("filter-search").value = "";
       document.getElementById("filter-date").value = "all";
       document.getElementById("filter-modality").value = "all";
       document.getElementById("filter-status").value = "all";
+      updateKPIs();
       applyFilters();
       showToast("Filtros redefinidos.");
     }
@@ -3632,7 +4802,7 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
       const notes = document.getElementById("manual-notes").value.trim();
 
       if (!name || !phone || !dateVal || !time) {
-        alert("Preencha todos os campos obrigatórios.");
+        showAlvoAlert("Preencha todos os campos obrigatórios.", "Campos Obrigatórios");
         return;
       }
 
@@ -3711,7 +4881,7 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
     // 08. Exportação CSV (Excel UTF-8 BOM)
     function exportToCSV() {
       if (allBookings.length === 0) {
-        alert("Nenhum agendamento para exportar.");
+        showAlvoAlert("Nenhum agendamento disponível para exportar.", "Lista Vazia", "info");
         return;
       }
 
@@ -3752,8 +4922,17 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
     }
 
     // 10. Restaurar Demonstração e Limpar Dados
-    function restoreDemoData() {
-      if (confirm("Deseja restaurar os agendamentos de teste de demonstração?")) {
+    async function restoreDemoData() {
+      const confirmed = await showAlvoConfirm({
+        variant: "warning",
+        title: "Restaurar Demonstração",
+        messageHtml: "Deseja restaurar os agendamentos de teste de demonstração?",
+        detailHtml: "Os agendamentos de exemplo substituirão a lista atual salva neste navegador.",
+        confirmText: "Restaurar",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
         allBookings = generateSeedData();
         saveBookings();
         renderDashboard();
@@ -3761,8 +4940,17 @@ Você confirma sua presença? Caso precise de alguma orientação especial ou te
       }
     }
 
-    function clearAllData() {
-      if (confirm("ATENÇÃO: Deseja apagar TODOS os agendamentos salvos? Esta ação não pode ser desfeita.")) {
+    async function clearAllData() {
+      const confirmed = await showAlvoConfirm({
+        variant: "danger",
+        title: "Apagar Todos os Dados",
+        messageHtml: "Deseja apagar <strong>TODOS</strong> os agendamentos salvos?",
+        detailHtml: "Esta ação é permanente e não poderá ser desfeita.",
+        confirmText: "Apagar Tudo",
+        cancelText: "Cancelar"
+      });
+
+      if (confirmed) {
         allBookings = [];
         saveBookings();
         renderDashboard();
