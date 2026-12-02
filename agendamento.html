@@ -57,7 +57,7 @@
       font-family: var(--_font-family---secondary-color, 'Inter Tight', sans-serif);
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
+      overflow-x: clip !important;
     }
 
     /* Container equilibrado para que toda a pagina caiba na tela sem zoom */
@@ -224,7 +224,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 370px;
       gap: 28px;
-      align-items: stretch;
+      align-items: start;
       margin-bottom: 80px;
       min-width: 0;
     }
@@ -654,15 +654,18 @@
       color: #ffffff;
     }
 
-    /* Coluna Direita: Resumo Estendido (Desktop Full Height) */
+    /* Coluna Direita: Resumo Flutuante (Sticky no Desktop acompanhando o scroll) */
     .schedule-summary-sticky {
-      position: relative;
+      position: sticky;
+      top: 96px;
+      align-self: start;
       width: 100%;
       min-width: 0;
       box-sizing: border-box;
-      height: 100%;
+      height: auto;
       display: flex;
       flex-direction: column;
+      z-index: 10;
     }
 
     .summary-card {
@@ -675,9 +678,22 @@
       overflow: hidden;
       box-sizing: border-box;
       min-width: 0;
-      height: 100%;
+      height: auto;
       display: flex;
       flex-direction: column;
+    }
+
+    /* No Desktop (> 991px), mantém o card compacto para acompanhar o scroll por inteiro */
+    @media screen and (min-width: 992px) {
+      .summary-card-middle,
+      .summary-vip-pass,
+      .summary-social-card {
+        display: none !important;
+      }
+      .summary-card-bottom {
+        margin-top: 16px;
+        padding-top: 0;
+      }
     }
 
     .summary-card-top {
@@ -1294,6 +1310,304 @@
         font-size: 18px;
       }
     }
+
+    /* ========================================================
+       WIZARD MULTI-ETAPAS EXCLUSIVO MOBILE (<= 991px)
+       Desktop (> 991px) permanece 100% intacto!
+       ======================================================== */
+    .mobile-wizard-stepper,
+    .mobile-step-footer,
+    .mobile-summary-back-btn {
+      display: none;
+    }
+
+    .step-inline-error {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+    .step-inline-error.visible {
+      display: flex;
+    }
+
+    @keyframes wizardStepSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media screen and (max-width: 991px) {
+      .mobile-wizard-stepper {
+        display: block;
+        background: linear-gradient(165deg, #1b0d09 0%, #110604 100%);
+        border: 1px solid rgba(249, 106, 36, 0.3);
+        border-radius: 18px;
+        padding: 14px 14px 12px;
+        margin-bottom: 16px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(249, 106, 36, 0.08);
+      }
+
+      .mobile-stepper-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .mobile-stepper-kicker {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: var(--primary);
+        margin-bottom: 2px;
+      }
+
+      .mobile-stepper-title {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+
+      .mobile-stepper-pct {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #ffb085;
+        background: rgba(249, 106, 36, 0.16);
+        border: 1px solid rgba(249, 106, 36, 0.35);
+        border-radius: 99px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+
+      .mobile-stepper-track {
+        width: 100%;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+
+      .mobile-stepper-fill {
+        height: 100%;
+        width: 20%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #ff7e36 0%, #f96a24 50%, #ff5a00 100%);
+        box-shadow: 0 0 12px rgba(249, 106, 36, 0.65);
+        transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .mobile-stepper-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .mobile-stepper-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px 2px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--text-muted);
+        font-family: 'Inter Tight', sans-serif;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .mobile-stepper-tab-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--text-muted);
+        transition: all 0.2s ease;
+      }
+
+      .mobile-stepper-tab-label {
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .mobile-stepper-tab.is-current {
+        background: rgba(249, 106, 36, 0.14);
+        border-color: rgba(249, 106, 36, 0.55);
+        color: #ffffff;
+      }
+      .mobile-stepper-tab.is-current .mobile-stepper-tab-num {
+        background: linear-gradient(135deg, #ff7e36, #f15a24);
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(249, 106, 36, 0.55);
+      }
+
+      .mobile-stepper-tab.is-done {
+        background: rgba(34, 197, 94, 0.08);
+        border-color: rgba(34, 197, 94, 0.28);
+        color: #d1fae5;
+      }
+      .mobile-stepper-tab.is-done .mobile-stepper-tab-num {
+        background: rgba(34, 197, 94, 0.22);
+        color: #4ade80;
+      }
+
+      /* Oculta todas as etapas e exibe apenas a etapa ativa no Mobile */
+      #booking-form .schedule-main-layout {
+        gap: 0;
+      }
+      #booking-form .step-card,
+      #booking-form .schedule-summary-sticky {
+        display: none !important;
+      }
+      #booking-form[data-mobile-step="1"] #step-card-modality,
+      #booking-form[data-mobile-step="2"] #step-card-date,
+      #booking-form[data-mobile-step="3"] #step-card-time,
+      #booking-form[data-mobile-step="4"] #step-card-user {
+        display: block !important;
+        border-color: rgba(249, 106, 36, 0.42);
+        animation: wizardStepSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #booking-form[data-mobile-step="5"] .schedule-steps-wrapper {
+        display: none !important;
+      }
+      #booking-form[data-mobile-step="5"] .schedule-summary-sticky {
+        display: block !important;
+        max-width: 100%;
+        animation: wizardStepSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Rodapé de navegação (Voltar / Próxima Etapa) dentro de cada passo */
+      .mobile-step-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .mobile-step-selection-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(249, 106, 36, 0.08);
+        border: 1px solid rgba(249, 106, 36, 0.22);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .mobile-step-selection-pill strong {
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .mobile-step-nav-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .mobile-wizard-btn-back {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 13px 16px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f5f0eb;
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .mobile-wizard-btn-back:active {
+        transform: scale(0.98);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .mobile-wizard-btn-next {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 18px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #ff7e36 0%, #f96a24 55%, #e55210 100%);
+        border: none;
+        color: #ffffff;
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(249, 106, 36, 0.36);
+        transition: all 0.2s ease;
+      }
+      .mobile-wizard-btn-next:active {
+        transform: scale(0.98);
+      }
+
+      .mobile-summary-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        margin-top: 10px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--text-muted);
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .mobile-summary-back-btn:hover {
+        color: #ffffff;
+        border-color: rgba(249, 106, 36, 0.45);
+      }
+    }
   </style>
 </head>
 
@@ -1356,7 +1670,43 @@
 
   <!-- Layout Principal de Agendamento -->
   <main class="container w-container">
-    <form id="booking-form" onsubmit="event.preventDefault(); handleBookingSubmit();">
+    <form id="booking-form" data-mobile-step="1" novalidate onsubmit="event.preventDefault(); handleBookingSubmit();">
+      <!-- Barra de Progresso Multi-Etapas (Exclusiva Mobile) -->
+      <div class="mobile-wizard-stepper" id="mobile-wizard-stepper" aria-label="Progresso do agendamento">
+        <div class="mobile-stepper-top">
+          <div>
+            <span class="mobile-stepper-kicker" id="mobile-stepper-kicker">Etapa 1 de 5</span>
+            <div class="mobile-stepper-title" id="mobile-stepper-title">Escolha a Modalidade</div>
+          </div>
+          <span class="mobile-stepper-pct" id="mobile-stepper-pct">20%</span>
+        </div>
+        <div class="mobile-stepper-track">
+          <div class="mobile-stepper-fill" id="mobile-stepper-fill" style="width: 20%;"></div>
+        </div>
+        <div class="mobile-stepper-tabs" role="tablist">
+          <button type="button" class="mobile-stepper-tab is-current" data-step-tab="1" onclick="goToMobileStep(1)" role="tab">
+            <span class="mobile-stepper-tab-num">1</span>
+            <span class="mobile-stepper-tab-label">Aula</span>
+          </button>
+          <button type="button" class="mobile-stepper-tab" data-step-tab="2" onclick="goToMobileStep(2)" role="tab">
+            <span class="mobile-stepper-tab-num">2</span>
+            <span class="mobile-stepper-tab-label">Dia</span>
+          </button>
+          <button type="button" class="mobile-stepper-tab" data-step-tab="3" onclick="goToMobileStep(3)" role="tab">
+            <span class="mobile-stepper-tab-num">3</span>
+            <span class="mobile-stepper-tab-label">Hora</span>
+          </button>
+          <button type="button" class="mobile-stepper-tab" data-step-tab="4" onclick="goToMobileStep(4)" role="tab">
+            <span class="mobile-stepper-tab-num">4</span>
+            <span class="mobile-stepper-tab-label">Dados</span>
+          </button>
+          <button type="button" class="mobile-stepper-tab" data-step-tab="5" onclick="goToMobileStep(5)" role="tab">
+            <span class="mobile-stepper-tab-num">5</span>
+            <span class="mobile-stepper-tab-label">Resumo</span>
+          </button>
+        </div>
+      </div>
+
       <div class="schedule-main-layout">
         <!-- Coluna Esquerda: Passos do Agendamento -->
         <div class="schedule-steps-wrapper">
@@ -1463,6 +1813,20 @@
                 <p class="modality-desc">Mix de ritmos latinos e aeróbicos em um clima de festa e saúde.</p>
               </div>
             </div>
+
+            <!-- Navegação Mobile: Etapa 1 -> 2 -->
+            <div class="mobile-step-footer">
+              <div class="mobile-step-selection-pill">
+                <span>Modalidade escolhida:</span>
+                <strong id="mob-sel-modality">Musculação</strong>
+              </div>
+              <div class="mobile-step-nav-row">
+                <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(2)">
+                  <span>Próxima Etapa: Escolher Dia</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- PASSO 2: DIA DO AGENDAMENTO -->
@@ -1483,6 +1847,24 @@
             <div class="date-custom-row">
               <span>Ou escolha uma data específica:</span>
               <input type="date" id="date-custom-picker" class="date-custom-input" onchange="handleCustomDateChange(this.value)" />
+            </div>
+
+            <!-- Navegação Mobile: Etapa 2 -> 3 -->
+            <div class="mobile-step-footer">
+              <div class="mobile-step-selection-pill">
+                <span>Dia selecionado:</span>
+                <strong id="mob-sel-date">Carregando...</strong>
+              </div>
+              <div class="mobile-step-nav-row">
+                <button type="button" class="mobile-wizard-btn-back" onclick="goToMobileStep(1)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  <span>Voltar</span>
+                </button>
+                <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(3)">
+                  <span>Escolher Horário</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1505,6 +1887,24 @@
 
             <div class="times-grid" id="times-container">
               <!-- Horários dinâmicos preenchidos via JS -->
+            </div>
+
+            <!-- Navegação Mobile: Etapa 3 -> 4 -->
+            <div class="mobile-step-footer">
+              <div class="mobile-step-selection-pill">
+                <span>Horário selecionado:</span>
+                <strong id="mob-sel-time">19:00</strong>
+              </div>
+              <div class="mobile-step-nav-row">
+                <button type="button" class="mobile-wizard-btn-back" onclick="goToMobileStep(2)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  <span>Voltar</span>
+                </button>
+                <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(4)">
+                  <span>Seus Dados</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1575,6 +1975,30 @@
                 </div>
               </div>
             </div>
+
+            <!-- Alerta inline de validação (Nome / WhatsApp) -->
+            <div class="step-inline-error" id="step-user-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="step-user-error-text"></span>
+            </div>
+
+            <!-- Navegação Mobile: Etapa 4 -> 5 (Resumo e Confirmação) -->
+            <div class="mobile-step-footer">
+              <div class="mobile-step-nav-row">
+                <button type="button" class="mobile-wizard-btn-back" onclick="goToMobileStep(3)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  <span>Voltar</span>
+                </button>
+                <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(5)">
+                  <span>Revisar e Confirmar</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -1624,6 +2048,14 @@
                     Unidade:
                   </span>
                   <span class="voucher-row-val">Alvo02Fit - São Mateus</span>
+                </div>
+
+                <div class="voucher-row" id="sum-user-row" style="display: none;">
+                  <span class="voucher-row-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Aluno(a):
+                  </span>
+                  <span class="voucher-row-val" id="sum-user-name">--</span>
                 </div>
 
                 <div class="voucher-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
@@ -1746,6 +2178,11 @@
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
+              </button>
+
+              <button type="button" class="mobile-summary-back-btn" onclick="goToMobileStep(4)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar e Editar Dados</span>
               </button>
 
               <div class="summary-safe-note">
@@ -2184,33 +2621,146 @@
       state.userPhone = input.value;
     }
 
-    // Atualiza Painel de Resumo
+    // Atualiza Painel de Resumo e indicadores do Wizard Mobile
     function updateSummary() {
-      document.getElementById("sum-modality").innerText = state.modality;
-      document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A definir";
-      document.getElementById("sum-time").innerText = state.selectedTime || "A definir";
+      const modText = state.modality;
+      const dateText = state.selectedDate ? state.selectedDate.display : "A definir";
+      const timeText = state.selectedTime || "A definir";
+
+      document.getElementById("sum-modality").innerText = modText;
+      document.getElementById("sum-date").innerText = dateText;
+      document.getElementById("sum-time").innerText = timeText;
+
+      const mobMod = document.getElementById("mob-sel-modality");
+      const mobDate = document.getElementById("mob-sel-date");
+      const mobTime = document.getElementById("mob-sel-time");
+      if (mobMod) mobMod.innerText = modText;
+      if (mobDate) mobDate.innerText = dateText;
+      if (mobTime) mobTime.innerText = timeText;
 
       state.userName = document.getElementById("user-name").value;
       state.userPhone = document.getElementById("user-phone").value;
       state.goal = document.getElementById("user-goal").value;
+
+      const sumUserRow = document.getElementById("sum-user-row");
+      const sumUserName = document.getElementById("sum-user-name");
+      if (sumUserRow && sumUserName) {
+        const trimmed = state.userName.trim();
+        if (trimmed) {
+          sumUserName.innerText = trimmed;
+          sumUserRow.style.display = "flex";
+        } else {
+          sumUserRow.style.display = "none";
+        }
+      }
+
+      clearUserStepError();
     }
 
-    // Envio e Abertura do Modal de Sucesso
-    function handleBookingSubmit() {
+    // Controle do Wizard Multi-Etapas (Exclusivo Mobile <= 991px)
+    let currentMobileStep = 1;
+    const MOBILE_STEP_META = {
+      1: { title: "Escolha a Modalidade", pct: 20 },
+      2: { title: "Escolha o Dia", pct: 40 },
+      3: { title: "Escolha o Horário", pct: 60 },
+      4: { title: "Seus Dados de Contato", pct: 80 },
+      5: { title: "Resumo e Confirmação", pct: 100 }
+    };
+
+    function showUserStepError(msg, focusId) {
+      const box = document.getElementById("step-user-error");
+      const txt = document.getElementById("step-user-error-text");
+      if (box && txt) {
+        txt.innerText = msg;
+        box.classList.add("visible");
+      }
+      if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el) setTimeout(() => el.focus(), 60);
+      }
+    }
+
+    function clearUserStepError() {
+      const box = document.getElementById("step-user-error");
+      if (box) box.classList.remove("visible");
+    }
+
+    function validateUserFields() {
       const name = document.getElementById("user-name").value.trim();
       const phone = document.getElementById("user-phone").value.trim();
 
       if (!name) {
-        alert("Por favor, preencha o seu nome completo.");
-        document.getElementById("user-name").focus();
+        showUserStepError("Por favor, preencha o seu nome completo para continuar.", "user-name");
+        return false;
+      }
+      if (!phone || phone.length < 14) {
+        showUserStepError("Por favor, informe um número de WhatsApp válido com DDD.", "user-phone");
+        return false;
+      }
+      clearUserStepError();
+      return true;
+    }
+
+    function goToMobileStep(step, shouldScroll = true) {
+      const targetStep = Math.max(1, Math.min(5, step));
+
+      // Ao avançar para a etapa 5 (Resumo), valida Nome e WhatsApp na etapa 4
+      if (targetStep === 5 && !validateUserFields()) {
+        if (currentMobileStep !== 4) {
+          goToMobileStep(4, shouldScroll);
+        }
         return;
       }
 
-      if (!phone || phone.length < 14) {
-        alert("Por favor, preencha um número de WhatsApp válido com DDD.");
-        document.getElementById("user-phone").focus();
+      currentMobileStep = targetStep;
+      const form = document.getElementById("booking-form");
+      if (form) form.setAttribute("data-mobile-step", String(targetStep));
+
+      const meta = MOBILE_STEP_META[targetStep] || MOBILE_STEP_META[1];
+      const kickerEl = document.getElementById("mobile-stepper-kicker");
+      const titleEl = document.getElementById("mobile-stepper-title");
+      const pctEl = document.getElementById("mobile-stepper-pct");
+      const fillEl = document.getElementById("mobile-stepper-fill");
+
+      if (kickerEl) kickerEl.innerText = `Etapa ${targetStep} de 5`;
+      if (titleEl) titleEl.innerText = meta.title;
+      if (pctEl) pctEl.innerText = `${meta.pct}%`;
+      if (fillEl) fillEl.style.width = `${meta.pct}%`;
+
+      document.querySelectorAll(".mobile-stepper-tab").forEach(tab => {
+        const n = parseInt(tab.getAttribute("data-step-tab"), 10);
+        const numEl = tab.querySelector(".mobile-stepper-tab-num");
+        tab.classList.toggle("is-current", n === targetStep);
+        tab.classList.toggle("is-done", n < targetStep);
+        if (numEl) {
+          numEl.innerHTML = n < targetStep
+            ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            : String(n);
+        }
+      });
+
+      if (shouldScroll && window.innerWidth <= 991) {
+        const stepper = document.getElementById("mobile-wizard-stepper");
+        if (stepper) {
+          const nav = document.querySelector(".schedule-nav");
+          const offset = (nav ? nav.offsetHeight : 76) + 14;
+          const topY = stepper.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+        }
+      }
+    }
+
+    // Envio e Abertura do Modal de Sucesso
+    function handleBookingSubmit() {
+      if (!validateUserFields()) {
+        if (window.innerWidth <= 991 && currentMobileStep !== 4) {
+          goToMobileStep(4, true);
+        }
         return;
       }
+
+      const name = document.getElementById("user-name").value.trim();
+      const phone = document.getElementById("user-phone").value.trim();
 
       const randomCode = "#ALVO-" + Math.floor(1000 + Math.random() * 9000);
 

@@ -1156,6 +1156,12 @@
     }
 
     @media screen and (max-width: 767px) {
+      /* Evita salto de altura no iOS Safari quando a barra de endereco sobe/desce */
+      .home-hero-bg-block {
+        min-height: 100svh !important;
+        height: 100svh !important;
+        max-height: 100svh !important;
+      }
       .section.marque {
         margin-top: 0px !important;
         padding-bottom: 0 !important;
@@ -1364,13 +1370,13 @@
     }
 
     /* ========================================================
-       MODALIDADES (MOBILE APENAS: STICKY TITLE COM RESPIRO & CARDS EMPILHADOS)
+       MODALIDADES (MOBILE APENAS: STICKY NATIVO SUAVE & CARDS EMPILHADOS)
        ======================================================== */
     @media screen and (max-width: 767px) {
       .section-modalidades .service-title-wrap {
         position: -webkit-sticky !important;
         position: sticky !important;
-        top: 115px !important;
+        top: 96px !important;
         z-index: 30 !important;
         background: transparent !important;
         background-color: transparent !important;
@@ -1380,6 +1386,7 @@
         padding-top: 10px !important;
         padding-bottom: 14px !important;
         margin-bottom: 0px !important;
+        transform: none !important;
       }
 
       .section-modalidades .service-co-list {
@@ -1391,56 +1398,69 @@
       .section-modalidades .service-co-list::after {
         content: "" !important;
         display: block !important;
-        height: 380px !important;
+        height: 24px !important;
         width: 100% !important;
         clear: both !important;
       }
 
+      /* IMPORTANTE: Nunca aplicar transform/opacity/will-change no wrapper position:sticky (evita tremedeira no iOS Safari) */
       .section-modalidades .service-co-item {
         position: -webkit-sticky !important;
         position: sticky !important;
-        margin-bottom: 90px !important;
+        margin-bottom: 84px !important;
         max-width: 420px !important;
         margin-left: auto !important;
         margin-right: auto !important;
-        will-change: opacity, transform !important;
+        will-change: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
 
       .section-modalidades .service-co-item:nth-child(1) {
-        top: 250px !important;
+        top: 236px !important;
         z-index: 10 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(2) {
-        top: 262px !important;
+        top: 246px !important;
         z-index: 11 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(3) {
-        top: 274px !important;
+        top: 256px !important;
         z-index: 12 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(4) {
-        top: 286px !important;
+        top: 266px !important;
         z-index: 13 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(5) {
-        top: 298px !important;
+        top: 276px !important;
         z-index: 14 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(6) {
-        top: 310px !important;
+        top: 286px !important;
         z-index: 15 !important;
         margin-bottom: 0px !important;
       }
 
+      /* O fade de opacidade e aplicado no card INTERNO em camada GPU dedicada, sem transition brigando com o scroll */
       .sf-modalidade-card {
-        height: 350px !important;
+        height: 345px !important;
         border-radius: 20px !important;
-        box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.85), 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+        box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.8), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+        transition: none !important;
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+
+      .sf-card-bg-img {
+        transition: none !important;
       }
 
       .sf-card-content {
@@ -3758,7 +3778,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=Muscula%C3%A7%C3%A3o" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Musculação">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-musculacao.jpg" alt="Musculação - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-musculacao.jpg" alt="Musculação - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -3778,7 +3798,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=Treino%20Funcional" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Treino Funcional">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-funcional.jpg" alt="Treino Funcional - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-funcional.jpg" alt="Treino Funcional - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -3798,7 +3818,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=Pilates" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Pilates">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-pilates.jpg" alt="Pilates - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-pilates.jpg" alt="Pilates - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -3818,7 +3838,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=Ritbox" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Ritbox">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-ritbox.jpg" alt="Ritbox - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-ritbox.jpg" alt="Ritbox - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -3838,7 +3858,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=FitDance" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de FitDance">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-fitdance.jpg" alt="FitDance - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-fitdance.jpg" alt="FitDance - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -3858,7 +3878,7 @@
                 <div role="listitem" class="service-co-item w-dyn-item">
                   <a href="agendamento.html?modalidade=Zumba" class="service-single-card-wrap w-inline-block" title="Agendar aula experimental de Zumba">
                     <div class="service-single-card sf-modalidade-card">
-                      <img src="./images/modalidades/modalidade-zumba.jpg" alt="Zumba - Academia Alvo02Fit" class="sf-card-bg-img" loading="lazy" />
+                      <img src="./images/modalidades/modalidade-zumba.jpg" alt="Zumba - Academia Alvo02Fit" class="sf-card-bg-img" loading="eager" decoding="async" />
                       <div class="sf-card-overlay"></div>
                       <div class="sf-card-content">
                         <div class="sf-card-info">
@@ -4236,28 +4256,6 @@
                   &aacute;rea de peso livre e salas para aulas coletivas com orienta&ccedil;&atilde;o pr&oacute;xima
                   todos os dias.</p>
               </div>
-            </div>
-            <div data-w-id="9da5d85f-2804-6eec-f87b-5cc58e28bd0c"
-              style="-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0"
-              class="service-button-wrap">
-              <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20conhecer%20a%20estrutura%20da%20Alvo02Fit"
-                target="_blank" rel="noopener noreferrer" class="pricing-button w-inline-block">
-                <div class="button-box">
-                  <div class="button-text-wrap">
-                    <div class="button-flex">
-                      <div class="primary-button-text">FALAR NO WHATSAPP</div>
-                      <div class="primary-button-text-bottom">FALAR NO WHATSAPP</div>
-                    </div>
-                  </div>
-                  <div class="button-arrow-wrap">
-                    <img
-                      src="./images/icons/icone-seta-topo.svg"
-                      loading="lazy" alt="" class="button-icon" />
-                  </div>
-                </div>
-                <div class="button-bg">
-                </div>
-              </a>
             </div>
           </div>
         </div>
@@ -6365,64 +6363,66 @@
     })();
   </script>
 
-  <!-- Script: Sincronização Mobile: Desfixa o titulo e aplica efeito Smart Fit de transparência nos cards conforme sobem -->
+  <!-- Script: Efeito Smart Fit de transparência suave nos cards de Modalidades no Mobile (Zero Layout Thrashing / iOS Safari Safe) -->
   <script id="alvo-modalidades-unpin-sync">
     (function () {
       var ticking = false;
+      var sectionEl = document.querySelector('.section-modalidades');
+      var stickyItems = Array.prototype.slice.call(document.querySelectorAll('.section-modalidades .service-co-item'));
+      var innerCards = stickyItems.map(function (item) {
+        return item.querySelector('.sf-modalidade-card');
+      });
+      var lastOpacities = stickyItems.map(function () { return -1; });
+
+      function resetDesktop() {
+        for (var i = 0; i < innerCards.length; i++) {
+          if (lastOpacities[i] !== 1) {
+            if (innerCards[i]) innerCards[i].style.opacity = '';
+            lastOpacities[i] = 1;
+          }
+        }
+      }
 
       function updateModalidadesSync() {
         ticking = false;
+        if (!sectionEl || stickyItems.length === 0) return;
+
         if (window.innerWidth > 767) {
-          var titleDesktop = document.querySelector('.section-modalidades .service-title-wrap');
-          if (titleDesktop && titleDesktop.style.transform) {
-            titleDesktop.style.transform = '';
-          }
-          var cardsDesktop = document.querySelectorAll('.section-modalidades .service-co-item');
-          for (var d = 0; d < cardsDesktop.length; d++) {
-            if (cardsDesktop[d].style.opacity) {
-              cardsDesktop[d].style.opacity = '';
-            }
-          }
+          resetDesktop();
           return;
         }
 
-        var title = document.querySelector('.section-modalidades .service-title-wrap');
-        var c1 = document.querySelector('.section-modalidades .service-co-item:nth-child(1)');
-        if (!title || !c1) return;
-
-        // 1. Desfixa e sobe o título de forma sincronizada com o Card 01 no final da seção
-        var c1Top = c1.getBoundingClientRect().top;
-        var threshold = 250; // Ponto de trava do card 01
-
-        if (c1Top < threshold) {
-          var diff = Math.round(c1Top - threshold);
-          title.style.transform = 'translate3d(0, ' + diff + 'px, 0)';
-        } else {
-          if (title.style.transform) {
-            title.style.transform = '';
-          }
+        // Ignora cálculos quando a seção está completamente fora da tela
+        var secRect = sectionEl.getBoundingClientRect();
+        if (secRect.bottom < -120 || secRect.top > window.innerHeight + 120) {
+          return;
         }
 
-        // 2. Efeito Smart Fit: Conforme o próximo card sobe e sobrepõe, o card debaixo vai ganhando transparência
-        var cards = document.querySelectorAll('.section-modalidades .service-co-item');
-        var numCards = cards.length;
+        // FASE 1: Faz TODAS as leituras de geometria em lote (evita layout thrashing)
+        var numCards = stickyItems.length;
+        var rects = new Array(numCards);
+        for (var r = 0; r < numCards; r++) {
+          rects[r] = stickyItems[r].getBoundingClientRect();
+        }
+
+        // FASE 2: Aplica opacidade SOMENTE no card interno (.sf-modalidade-card), nunca no wrapper position:sticky
         for (var i = 0; i < numCards; i++) {
-          if (i === numCards - 1) {
-            // O último card nunca é coberto por outro card abaixo dele
-            cards[i].style.opacity = '1';
-            continue;
+          var inner = innerCards[i];
+          if (!inner) continue;
+
+          var targetOp = 1;
+          if (i < numCards - 1) {
+            var cur = rects[i];
+            var next = rects[i + 1];
+            var cardHeight = cur.height || 345;
+            var overlap = Math.max(0, Math.min(1, (cur.bottom - next.top) / cardHeight));
+            targetOp = Math.round((1 - (overlap * 0.82)) * 100) / 100;
           }
 
-          var cur = cards[i].getBoundingClientRect();
-          var next = cards[i + 1].getBoundingClientRect();
-          var cardHeight = cur.height || 350;
-
-          // Overlap: 0 quando o próximo card ainda está abaixo da base; 1 quando cobriu completamente
-          var overlap = Math.max(0, Math.min(1, (cur.bottom - next.top) / cardHeight));
-          
-          // Transparência suave: começa em 1.0 (100% opaco) e diminui até ~0.18 (translúcido/desaparecendo)
-          var opacity = (1 - (overlap * 0.82)).toFixed(3);
-          cards[i].style.opacity = opacity;
+          if (lastOpacities[i] !== targetOp) {
+            inner.style.opacity = String(targetOp);
+            lastOpacities[i] = targetOp;
+          }
         }
       }
 
