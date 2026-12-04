@@ -1156,8 +1156,9 @@
     }
 
     @media screen and (max-width: 767px) {
-      /* Evita salto de altura no iOS Safari quando a barra de endereco sobe/desce */
+      /* Evita salto de altura e conflito de sticky video no iOS Safari */
       .home-hero-bg-block {
+        position: relative !important;
         min-height: 100svh !important;
         height: 100svh !important;
         max-height: 100svh !important;
@@ -1168,8 +1169,9 @@
       }
       .section-modalidades,
       .section.marque ~ .section:not(.marque):first-of-type {
-        margin-top: -50px !important;
-        padding-top: 130px !important;
+        margin-top: -40px !important;
+        padding-top: 105px !important;
+        overflow: visible !important;
       }
     }
 
@@ -1417,46 +1419,52 @@
       }
 
       .section-modalidades .service-co-item:nth-child(1) {
-        top: 236px !important;
+        top: 232px !important;
         z-index: 10 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(2) {
-        top: 246px !important;
+        top: 240px !important;
         z-index: 11 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(3) {
-        top: 256px !important;
+        top: 248px !important;
         z-index: 12 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(4) {
-        top: 266px !important;
+        top: 256px !important;
         z-index: 13 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(5) {
-        top: 276px !important;
+        top: 264px !important;
         z-index: 14 !important;
       }
 
       .section-modalidades .service-co-item:nth-child(6) {
-        top: 286px !important;
+        top: 272px !important;
         z-index: 15 !important;
         margin-bottom: 0px !important;
       }
 
-      /* O fade de opacidade e aplicado no card INTERNO em camada GPU dedicada, sem transition brigando com o scroll */
+      /* Sem transform/3D dentro de position:sticky (evita tremedeira no iOS Safari); fade intenso via veu interno */
       .sf-modalidade-card {
         height: 345px !important;
         border-radius: 20px !important;
-        box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.8), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+        box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.4) !important;
         transition: none !important;
-        -webkit-transform: translate3d(0, 0, 0);
-        transform: translate3d(0, 0, 0);
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
+        transform: none !important;
+      }
+
+      .sf-card-fade-veil {
+        position: absolute !important;
+        inset: 0 !important;
+        background-color: #0f0503 !important;
+        opacity: 0;
+        pointer-events: none !important;
+        z-index: 6 !important;
       }
 
       .sf-card-bg-img {
@@ -3207,48 +3215,47 @@
       right: auto !important;
     }
 
-    /* Desktop (>= 992px): proporção igual ao Mobile — espessura encorpada, cruzamento suave sem cortar texto e ambas visíveis sem rolar */
+    /* Desktop (>= 992px): faixas mais finas e posicionadas mais abaixo na base da Hero */
     @media screen and (min-width: 992px) {
       .section.marque {
-        margin-top: -140px !important;
+        margin-top: -102px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
       }
 
       .section.marque .marque-single-card._01 {
-        height: clamp(72px, 8vh, 80px) !important;
-        transform: rotate(1.15deg) !important;
+        height: clamp(54px, 6vh, 62px) !important;
+        transform: rotate(1.1deg) !important;
       }
 
       .section.marque .marque-single-card.primary-color {
-        height: clamp(78px, 8.6vh, 86px) !important;
+        height: clamp(56px, 6.3vh, 64px) !important;
         margin-top: 2px !important;
-        transform: rotate(-1.15deg) !important;
+        transform: rotate(-1.1deg) !important;
       }
 
       .section.marque .marque-text {
-        font-size: clamp(32px, 2.5vw, 38px) !important;
+        font-size: clamp(25px, 2vw, 31px) !important;
         line-height: 1 !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
       }
 
       .section.marque .marque-logo-image {
-        width: clamp(26px, 2.05vw, 31px) !important;
+        width: clamp(21px, 1.65vw, 25px) !important;
         height: auto !important;
       }
 
       .section.marque .marque-content-wrap {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
+        grid-column-gap: 24px !important;
+        grid-row-gap: 24px !important;
       }
 
       .section.marque .marque-content-wrapper {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
-        padding-right: 28px !important;
+        grid-column-gap: 24px !important;
+        grid-row-gap: 24px !important;
+        padding-right: 24px !important;
       }
 
       .section.marque .maque-content-block {
@@ -3262,26 +3269,80 @@
 
     @media screen and (max-width: 991px) {
       .section.marque {
-        margin-top: -120px !important;
+        margin-top: -86px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
+      }
+
+      .section.marque .marque-single-card._01 {
+        height: 56px !important;
+        transform: rotate(1.4deg) !important;
+      }
+
+      .section.marque .marque-single-card.primary-color {
+        height: 58px !important;
+        margin-top: 2px !important;
+        transform: rotate(-1.4deg) !important;
+      }
+
+      .section.marque .marque-text {
+        font-size: 24px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+      }
+
+      .section.marque .marque-logo-image {
+        width: 20px !important;
+        height: auto !important;
+      }
+
+      .section.marque .marque-content-wrap,
+      .section.marque .marque-content-wrapper {
+        grid-column-gap: 20px !important;
+        gap: 20px !important;
       }
     }
 
     @media screen and (max-width: 767px) {
       .section.home-hero {
-        padding-bottom: clamp(240px, 34vh, 330px) !important;
+        padding-bottom: clamp(190px, 26vh, 260px) !important;
       }
 
-      /* No Mobile: posiciona as duas faixas mais acima na base da Hero, visíveis sem subir no Monitor */
+      /* No Mobile: faixas mais finas e posicionadas mais abaixo na base da Hero */
       .section.marque {
-        margin-top: -150px !important;
+        margin-top: -78px !important;
         z-index: 50 !important;
         padding-bottom: 0 !important;
         padding-top: 0 !important;
-        padding-bottom: 0 !important;
+      }
+
+      .section.marque .marque-single-card._01 {
+        height: 50px !important;
+        transform: rotate(1.6deg) !important;
+      }
+
+      .section.marque .marque-single-card.primary-color {
+        height: 52px !important;
+        margin-top: 2px !important;
+        transform: rotate(-1.6deg) !important;
+      }
+
+      .section.marque .marque-text {
+        font-size: 22px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+      }
+
+      .section.marque .marque-logo-image {
+        width: 18px !important;
+        height: auto !important;
+      }
+
+      .section.marque .marque-content-wrap,
+      .section.marque .marque-content-wrapper {
+        grid-column-gap: 18px !important;
+        gap: 18px !important;
       }
 
       .section.marque .maque-content-block {
@@ -3391,7 +3452,7 @@
           <div class="nav-button-wrapper">
             <div class="nav-button-wrap">
               <a data-w-id="1dd479c8-fcab-9bbf-0c21-da99ee64f23d"
-                href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit"
+                href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o%20sobre%20matr%C3%ADcula."
                 target="_blank" class="nav-button w-inline-block">
                 <div class="nav-button-text-wrap">
                   <div class="nav-button-text">COME&Ccedil;AR AGORA</div>
@@ -3956,7 +4017,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit"
+                  <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20quero%20me%20matricular%20no%20Plano%20Mensal%20(R%24%2099%2Fm%C3%AAs)."
                     target="_blank" class="pricing-button bg-color w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap">
@@ -4028,7 +4089,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit"
+                  <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20quero%20me%20matricular%20no%20Plano%20Gold%20Anual%20(R%24%2089%2Fm%C3%AAs)."
                     target="_blank" class="pricing-button white w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap">
@@ -4095,7 +4156,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit"
+                  <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20quero%20me%20matricular%20no%20Plano%20Semestral%20(R%24%2094%2Fm%C3%AAs)."
                     target="_blank" class="pricing-button bg-color w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap">
@@ -4287,7 +4348,7 @@
                       acompanhamento profissional para ajudar cada aluno a alcan&ccedil;ar seus objetivos.</p>
                   </div>
                   <div id="w-node-_213139c1-8945-c9e5-d5db-9e76380ced98-380ced87" class="primary-button-wrap">
-                    <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20conhecer%20a%20Alvo02Fit"
+                    <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o%20para%20conhecer%20a%20academia."
                       target="_blank" rel="noopener noreferrer" class="pricing-button w-inline-block">
                       <div class="button-box">
                         <div class="button-text-wrap">
@@ -5328,7 +5389,7 @@
               <div data-w-id="9ceb58aa-afd9-3ed3-d683-4313c017b12d" class="footer-grid-content">
                 <h6 class="footer-heading">Navega&ccedil;&atilde;o</h6>
                 <div class="footer-link-holder">
-                  <a data-w-id="9ceb58aa-afd9-3ed3-d683-4313c017b131" href="#home" class="footer-link w-inline-block">
+                  <a data-w-id="9ceb58aa-afd9-3ed3-d683-4313c017b131" href="#hero" class="footer-link w-inline-block">
                     <div class="footer-text-wrap">
                       <div class="nav-text">In&iacute;cio</div>
                       <div data-w-id="9ceb58aa-afd9-3ed3-d683-4313c017b135" class="nav-text text-2 color">In&iacute;cio
@@ -5405,7 +5466,7 @@
                 <h6 class="footer-heading">Atendimento</h6>
                 <div class="footer-link-holder">
                   <a href="mailto:contato@alvo02fit.com.br" class="footercontact-text">contato@alvo02fit.com.br</a>
-                  <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20Alvo02Fit"
+                  <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o%20para%20tirar%20algumas%20d%C3%BAvidas."
                     target="_blank" class="footercontact-text">(11) 93002-5829</a>
                   <a href="https://www.google.com/maps/place/Alvo+02+Fit/@-23.5937989,-46.4947475,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce68786df3ffff:0x12d8fd6018b1be8!8m2!3d-23.5937989!4d-46.4947475!16s%2Fg%2F11y1y99v6b"
                     target="_blank" class="footercontact-text content">Av. Sapopemba, 12.847 - S&atilde;o Mateus, SP</a>
@@ -5524,7 +5585,7 @@
           </a>
 
           <!-- Opção 2: WhatsApp da Academia -->
-          <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit" 
+          <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o%20sobre%20planos%20e%20matr%C3%ADcula." 
              target="_blank" rel="noopener noreferrer" class="alvo-modal-option-card option-whatsapp">
             <div class="alvo-option-icon-box whatsapp-box">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
@@ -6053,7 +6114,7 @@
         </nav>
 
         <div class="radial-menu-action">
-          <a href="https://wa.me/5511930025829?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Alvo02Fit"
+          <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o%20sobre%20matr%C3%ADcula."
              target="_blank" rel="noopener noreferrer" class="radial-menu-cta-button">
             <div class="radial-cta-content">
               <span class="radial-cta-title">COMEÇAR AGORA</span>
@@ -6082,7 +6143,7 @@
             </svg>
             <span>@alvo02fit</span>
           </a>
-          <a href="https://wa.me/5511930025829" target="_blank" rel="noopener noreferrer" class="radial-social-btn" aria-label="WhatsApp Alvo02Fit">
+          <a href="https://wa.me/5511930025829?text=Oi!%20Vim%20pelo%20site%20da%20Alvo02Fit%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="radial-social-btn" aria-label="WhatsApp Alvo02Fit">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
             </svg>
@@ -6343,7 +6404,7 @@
         var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         var targetY = 0;
-        if (hash !== '#hero') {
+        if (hash !== '#hero' && hash !== '#home') {
           var navEl = document.querySelector('.navbar');
           var navH = navEl ? navEl.getBoundingClientRect().height : 78;
           var cssMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
@@ -6363,7 +6424,7 @@
     })();
   </script>
 
-  <!-- Script: Efeito Smart Fit de transparência suave nos cards de Modalidades no Mobile (Zero Layout Thrashing / iOS Safari Safe) -->
+  <!-- Script: Efeito Smart Fit intenso nos cards de Modalidades no Mobile (Zero getBoundingClientRect no scroll / 100% iOS Safari Safe) -->
   <script id="alvo-modalidades-unpin-sync">
     (function () {
       var ticking = false;
@@ -6372,13 +6433,69 @@
       var innerCards = stickyItems.map(function (item) {
         return item.querySelector('.sf-modalidade-card');
       });
-      var lastOpacities = stickyItems.map(function () { return -1; });
+
+      // Cria um véu de fade interno (#0f0503) em cada card (exceto o último) para efeito Smart Fit intenso sem alpha-blending pesado
+      var fadeVeils = innerCards.map(function (card, idx) {
+        if (!card || idx === innerCards.length - 1) return null;
+        var existing = card.querySelector('.sf-card-fade-veil');
+        if (existing) return existing;
+        var veil = document.createElement('div');
+        veil.className = 'sf-card-fade-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        card.appendChild(veil);
+        return veil;
+      });
+
+      var lastVeilOpacities = fadeVeils.map(function () { return -1; });
+      var metrics = null;
+
+      // Calcula posições naturais estáticas APENAS no carregamento / resize (ZERO leitura de layout durante o scroll!)
+      function measureStaticMetrics() {
+        if (!sectionEl || stickyItems.length === 0 || window.innerWidth > 767) {
+          metrics = null;
+          return;
+        }
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var listEl = sectionEl.querySelector('.service-co-list');
+        if (!listEl) return;
+
+        // Medição limpa usando offsetTop acumulado no fluxo estático (não afetado por position:sticky)
+        var listDocTop = 0;
+        var node = listEl;
+        while (node) {
+          listDocTop += node.offsetTop || 0;
+          node = node.offsetParent;
+        }
+
+        var cardHeight = (innerCards[0] && innerCards[0].offsetHeight) || 345;
+        var itemMarginBottom = 84;
+        var step = cardHeight + itemMarginBottom;
+        var stickyTops = [];
+        var naturalTops = [];
+
+        for (var i = 0; i < stickyItems.length; i++) {
+          var st = parseFloat(window.getComputedStyle(stickyItems[i]).top);
+          stickyTops.push(isNaN(st) ? (232 + i * 8) : st);
+          naturalTops.push(listDocTop + i * step);
+        }
+
+        metrics = {
+          secStart: listDocTop - 400,
+          secEnd: listDocTop + listEl.offsetHeight + 400,
+          cardHeight: cardHeight,
+          stickyTops: stickyTops,
+          naturalTops: naturalTops
+        };
+      }
 
       function resetDesktop() {
-        for (var i = 0; i < innerCards.length; i++) {
-          if (lastOpacities[i] !== 1) {
-            if (innerCards[i]) innerCards[i].style.opacity = '';
-            lastOpacities[i] = 1;
+        for (var i = 0; i < fadeVeils.length; i++) {
+          if (fadeVeils[i] && lastVeilOpacities[i] !== 0) {
+            fadeVeils[i].style.opacity = '0';
+            lastVeilOpacities[i] = 0;
+          }
+          if (innerCards[i] && innerCards[i].style.opacity) {
+            innerCards[i].style.opacity = '';
           }
         }
       }
@@ -6392,51 +6509,59 @@
           return;
         }
 
-        // Ignora cálculos quando a seção está completamente fora da tela
-        var secRect = sectionEl.getBoundingClientRect();
-        if (secRect.bottom < -120 || secRect.top > window.innerHeight + 120) {
+        if (!metrics) {
+          measureStaticMetrics();
+          if (!metrics) return;
+        }
+
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (scrollY + window.innerHeight < metrics.secStart || scrollY > metrics.secEnd) {
           return;
         }
 
-        // FASE 1: Faz TODAS as leituras de geometria em lote (evita layout thrashing)
         var numCards = stickyItems.length;
-        var rects = new Array(numCards);
-        for (var r = 0; r < numCards; r++) {
-          rects[r] = stickyItems[r].getBoundingClientRect();
-        }
+        var h = metrics.cardHeight;
 
-        // FASE 2: Aplica opacidade SOMENTE no card interno (.sf-modalidade-card), nunca no wrapper position:sticky
-        for (var i = 0; i < numCards; i++) {
-          var inner = innerCards[i];
-          if (!inner) continue;
+        for (var i = 0; i < numCards - 1; i++) {
+          var veil = fadeVeils[i];
+          if (!veil) continue;
 
-          var targetOp = 1;
-          if (i < numCards - 1) {
-            var cur = rects[i];
-            var next = rects[i + 1];
-            var cardHeight = cur.height || 345;
-            var overlap = Math.max(0, Math.min(1, (cur.bottom - next.top) / cardHeight));
-            targetOp = Math.round((1 - (overlap * 0.82)) * 100) / 100;
-          }
+          // Posições exatas calculadas por aritmética pura de scrollY (zero getBoundingClientRect!)
+          var curScreenTop = Math.max(metrics.stickyTops[i], metrics.naturalTops[i] - scrollY);
+          var nextScreenTop = Math.max(metrics.stickyTops[i + 1], metrics.naturalTops[i + 1] - scrollY);
+          var curScreenBottom = curScreenTop + h;
 
-          if (lastOpacities[i] !== targetOp) {
-            inner.style.opacity = String(targetOp);
-            lastOpacities[i] = targetOp;
+          var overlap = Math.max(0, Math.min(1, (curScreenBottom - nextScreenTop) / h));
+          // Efeito Smart Fit intenso: o card debaixo some rápido e quase por completo (até 95%) conforme o próximo sobe
+          var targetVeil = overlap <= 0.01 ? 0 : Math.min(0.95, Math.pow(overlap, 0.72) * 1.18);
+          targetVeil = Math.round(targetVeil * 100) / 100;
+
+          if (lastVeilOpacities[i] !== targetVeil) {
+            veil.style.opacity = String(targetVeil);
+            lastVeilOpacities[i] = targetVeil;
           }
         }
       }
 
-      function onScrollOrResize() {
+      function onScroll() {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(updateModalidadesSync);
         }
       }
 
-      window.addEventListener('scroll', onScrollOrResize, { passive: true });
-      window.addEventListener('resize', onScrollOrResize, { passive: true });
-      window.addEventListener('orientationchange', onScrollOrResize, { passive: true });
-      window.addEventListener('load', onScrollOrResize, { passive: true });
+      function onResize() {
+        measureStaticMetrics();
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(onResize, 150);
+      }, { passive: true });
+      window.addEventListener('load', onResize, { passive: true });
+      measureStaticMetrics();
       updateModalidadesSync();
     })();
   </script>
