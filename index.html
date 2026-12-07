@@ -1156,12 +1156,15 @@
     }
 
     @media screen and (max-width: 767px) {
-      /* Evita salto de altura e conflito de sticky video no iOS Safari */
+      /* Mantém a Hero fixa (efeito cortina) com altura travada em 100svh para zero salto no iOS Safari */
       .home-hero-bg-block {
-        position: relative !important;
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 0 !important;
         min-height: 100svh !important;
         height: 100svh !important;
         max-height: 100svh !important;
+        will-change: auto !important;
       }
       .section.marque {
         margin-top: 0px !important;
@@ -3353,6 +3356,35 @@
 
       .section.marque .marque-single-card.primary-color .maque-content-block {
         animation-duration: 36s !important;
+      }
+    }
+
+    /* Diferenciais: fundo do card acompanha 100% da altura do conteúdo sem vazar texto */
+    .award-single-card-wrap {
+      position: relative !important;
+    }
+
+    .award-ab-bg-color-wrap {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .award-ab-bg-color {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      .award-content-padding {
+        padding: 24px 20px !important;
+      }
+
+      .award-medium-text {
+        white-space: normal !important;
+        word-break: break-word !important;
       }
     }
   </style>
@@ -6325,6 +6357,24 @@
       window.addEventListener('resize', function() {
         checkVideoSwitch();
       }, { passive: true });
+
+      // Pausa o vídeo da Hero automaticamente quando o usuário desce para outras seções (economiza GPU e evita travamentos no mobile)
+      var heroVideoPausedByScroll = false;
+      function syncHeroVideoPlayback() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var limit = (window.innerHeight || 800) + 120;
+        if (scrollY > limit) {
+          if (!video.paused) {
+            video.pause();
+            heroVideoPausedByScroll = true;
+          }
+        } else if (heroVideoPausedByScroll) {
+          heroVideoPausedByScroll = false;
+          var p = video.play();
+          if (p !== undefined) p.catch(function() {});
+        }
+      }
+      window.addEventListener('scroll', syncHeroVideoPlayback, { passive: true });
     })();
   </script>
   <!-- Script: Navegacao Imediata entre Secoes (elimina atraso de ~1.5s-2s do scroll padrao) -->
