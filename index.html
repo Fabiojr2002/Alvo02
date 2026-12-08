@@ -1125,11 +1125,11 @@
     }
 
     .section.marque .marque-single-card._01 {
-      z-index: 51 !important;
+      z-index: 2 !important;
     }
 
     .section.marque .marque-single-card.primary-color {
-      z-index: 52 !important;
+      z-index: 1 !important;
     }
 
     .section-modalidades,
@@ -3153,34 +3153,91 @@
     }
 
     /* ============================================================
-       FAIXAS DE MODALIDADES (MARQUEE) RENTES AO FINAL DA HERO
-       Cobre a transição/borda e sangra 100% nas bordas laterais
+       FAIXAS DE MODALIDADES (MARQUEE) — MODELO EXATO CASTELINHO
+       Sentidos opostos casados com a inclinação + zero overflow-x
        ============================================================ */
     .section.marque {
       position: relative !important;
       z-index: 50 !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      margin-top: clamp(-86px, -9vh, -64px) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 28px 0 !important;
+      margin-top: -148px !important;
+      margin-bottom: -24px !important;
       background-color: transparent !important;
-      overflow-x: clip !important;
-      overflow-y: visible !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+      box-sizing: border-box !important;
     }
 
     .section.marque .marque-block {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
       margin-top: 0 !important;
       visibility: visible !important;
       opacity: 1 !important;
       transform: none !important;
+      overflow: visible !important;
     }
 
-    @keyframes alvo-marquee-scroll {
+    @keyframes marqueeLeft {
       0% {
-        transform: translate3d(0%, 0, 0);
+        transform: translateX(0);
       }
       100% {
-        transform: translate3d(-20%, 0, 0);
+        transform: translateX(-50%);
       }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .section.marque .marque-single-card,
+    .section.marque .marque-single-card._01,
+    .section.marque .marque-single-card.primary-color {
+      width: 108% !important;
+      max-width: none !important;
+      margin-left: -4% !important;
+      margin-right: 0 !important;
+      left: auto !important;
+      right: auto !important;
+      height: 72px !important;
+      display: flex !important;
+      align-items: center !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      will-change: transform;
+    }
+
+    /* Faixa 1: Branca — inclinada direita→esquerda (-1.1deg), deslizando direita→esquerda */
+    .section.marque .marque-single-card._01 {
+      background-color: #ffffff !important;
+      transform: rotate(-1.1deg) !important;
+      transform-origin: center center !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+      z-index: 2 !important;
+      margin-top: 0 !important;
+    }
+
+    /* Faixa 2: Laranja Primária — inclinada esquerda→direita (+0.3deg), deslizando esquerda→direita */
+    .section.marque .marque-single-card.primary-color {
+      transform: rotate(0.3deg) !important;
+      transform-origin: center center !important;
+      margin-top: -16px !important;
+      box-shadow: 0 8px 24px rgba(249, 106, 36, 0.35) !important;
+      z-index: 1 !important;
     }
 
     .section.marque .maque-content-block {
@@ -3193,169 +3250,115 @@
       gap: 0 !important;
       width: max-content !important;
       will-change: transform;
-      animation: alvo-marquee-scroll 44s linear infinite !important;
+    }
+
+    .section.marque .marque-single-card._01 .maque-content-block {
+      animation: marqueeLeft 30s linear infinite !important;
     }
 
     .section.marque .marque-single-card.primary-color .maque-content-block {
-      animation-duration: 50s !important;
+      animation: marqueeRight 32s linear infinite !important;
     }
 
     .section.marque .marque-content-wrapper {
       flex: none !important;
+      flex-shrink: 0 !important;
       display: flex !important;
       flex-flow: row nowrap !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      padding-right: 30px !important;
+      grid-column-gap: 28px !important;
+      gap: 28px !important;
+      padding-right: 28px !important;
       box-sizing: border-box !important;
       overflow: visible !important;
     }
 
-    .section.marque .marque-single-card._01,
-    .section.marque .marque-single-card.primary-color {
-      width: 124vw !important;
-      max-width: none !important;
-      margin-left: -12vw !important;
-      left: 0 !important;
-      right: auto !important;
+    .section.marque .marque-content-wrap {
+      display: flex !important;
+      align-items: center !important;
+      grid-column-gap: 28px !important;
+      gap: 28px !important;
+      flex-shrink: 0 !important;
     }
 
-    /* Desktop (>= 992px): faixas mais finas e posicionadas mais abaixo na base da Hero */
-    @media screen and (min-width: 992px) {
-      .section.marque {
-        margin-top: -102px !important;
-        z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
-      }
-
-      .section.marque .marque-single-card._01 {
-        height: clamp(54px, 6vh, 62px) !important;
-        transform: rotate(1.1deg) !important;
-      }
-
-      .section.marque .marque-single-card.primary-color {
-        height: clamp(56px, 6.3vh, 64px) !important;
-        margin-top: 2px !important;
-        transform: rotate(-1.1deg) !important;
-      }
-
-      .section.marque .marque-text {
-        font-size: clamp(25px, 2vw, 31px) !important;
-        line-height: 1 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-      }
-
-      .section.marque .marque-logo-image {
-        width: clamp(21px, 1.65vw, 25px) !important;
-        height: auto !important;
-      }
-
-      .section.marque .marque-content-wrap {
-        grid-column-gap: 24px !important;
-        grid-row-gap: 24px !important;
-      }
-
-      .section.marque .marque-content-wrapper {
-        grid-column-gap: 24px !important;
-        grid-row-gap: 24px !important;
-        padding-right: 24px !important;
-      }
-
-      .section.marque .maque-content-block {
-        animation-duration: 38s !important;
-      }
-
-      .section.marque .marque-single-card.primary-color .maque-content-block {
-        animation-duration: 42s !important;
-      }
+    .section.marque .marque-text {
+      font-family: 'Anton', sans-serif !important;
+      font-size: 24px !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
     }
 
-    @media screen and (max-width: 991px) {
-      .section.marque {
-        margin-top: -86px !important;
-        z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
-      }
-
-      .section.marque .marque-single-card._01 {
-        height: 56px !important;
-        transform: rotate(1.4deg) !important;
-      }
-
-      .section.marque .marque-single-card.primary-color {
-        height: 58px !important;
-        margin-top: 2px !important;
-        transform: rotate(-1.4deg) !important;
-      }
-
-      .section.marque .marque-text {
-        font-size: 24px !important;
-        line-height: 1 !important;
-        margin: 0 !important;
-      }
-
-      .section.marque .marque-logo-image {
-        width: 20px !important;
-        height: auto !important;
-      }
-
-      .section.marque .marque-content-wrap,
-      .section.marque .marque-content-wrapper {
-        grid-column-gap: 20px !important;
-        gap: 20px !important;
-      }
+    .section.marque .marque-logo-image {
+      width: 26px !important;
+      height: 26px !important;
+      flex-shrink: 0 !important;
+      display: block !important;
     }
 
-    @media screen and (max-width: 767px) {
+    /* Mobile (<= 768px): métricas exatas do modelo Castelinho */
+    @media screen and (max-width: 768px) {
       .section.home-hero {
         padding-bottom: clamp(190px, 26vh, 260px) !important;
       }
 
-      /* No Mobile: faixas mais finas e posicionadas mais abaixo na base da Hero */
       .section.marque {
-        margin-top: -78px !important;
+        overflow: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 24px 0 !important;
+        margin-top: -136px !important;
+        margin-bottom: -22px !important;
         z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
+      }
+
+      .section.marque .marque-single-card,
+      .section.marque .marque-single-card._01,
+      .section.marque .marque-single-card.primary-color {
+        height: 62px !important;
+        width: 112% !important;
+        margin-left: -6% !important;
       }
 
       .section.marque .marque-single-card._01 {
-        height: 50px !important;
-        transform: rotate(1.6deg) !important;
+        transform: rotate(-2.4deg) !important;
+        transform-origin: center center !important;
+        z-index: 2 !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
       }
 
       .section.marque .marque-single-card.primary-color {
-        height: 52px !important;
-        margin-top: 2px !important;
-        transform: rotate(-1.6deg) !important;
+        transform: rotate(1.2deg) !important;
+        transform-origin: center center !important;
+        margin-top: -12px !important;
+        z-index: 1 !important;
       }
 
       .section.marque .marque-text {
-        font-size: 22px !important;
+        font-size: 21px !important;
+        letter-spacing: 0.04em !important;
+        text-transform: uppercase !important;
         line-height: 1 !important;
-        margin: 0 !important;
+        white-space: nowrap !important;
       }
 
       .section.marque .marque-logo-image {
-        width: 18px !important;
-        height: auto !important;
+        width: 20px !important;
+        height: 20px !important;
       }
 
       .section.marque .marque-content-wrap,
       .section.marque .marque-content-wrapper {
-        grid-column-gap: 18px !important;
-        gap: 18px !important;
+        grid-column-gap: 24px !important;
+        gap: 24px !important;
       }
 
-      .section.marque .maque-content-block {
-        animation-duration: 32s !important;
-      }
-
-      .section.marque .marque-single-card.primary-color .maque-content-block {
-        animation-duration: 36s !important;
+      .section.marque .marque-content-wrapper {
+        padding-right: 24px !important;
       }
     }
 
@@ -3835,14 +3838,10 @@
             img.loading = 'eager';
             img.decoding = 'async';
           });
-          for (var i = 0; i < 2; i++) {
-            var before = track.cloneNode(true);
-            before.setAttribute('aria-hidden', 'true');
-            block.insertBefore(before, track);
-            var after = track.cloneNode(true);
-            after.setAttribute('aria-hidden', 'true');
-            block.appendChild(after);
-          }
+          // Exatamente 2 conjuntos idênticos (original + clone) para loop contínuo translateX(-50%) <-> translateX(0)
+          var clone = track.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          block.appendChild(clone);
           block.dataset.marqueeCloned = '1';
         });
       })();
