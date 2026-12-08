@@ -2684,7 +2684,9 @@ p {
   display: flex;
 }
 
-.social-media-link-cover:hover {
+.social-media-link-cover:hover,
+.social-media-link-cover:active,
+.social-media-link-cover.is-touch-hover {
   background-color: var(--_color---primary-color);
   transform: scale(1.1);
 }
@@ -2762,7 +2764,9 @@ p {
   transition: background-color .5s;
 }
 
-.link:hover {
+.link:hover,
+.link:active,
+.link.is-touch-hover {
   color: var(--_color---primary-color);
   text-decoration: underline;
 }
@@ -2785,7 +2789,9 @@ p {
   transition: color .5s;
 }
 
-.footercontact-text:hover {
+.footercontact-text:hover,
+.footercontact-text:active,
+.footercontact-text.is-touch-hover {
   color: var(--_color---primary-color);
 }
 
@@ -3610,7 +3616,9 @@ p {
   box-shadow: 0 26px 55px rgba(0, 0, 0, 0.85), 0 0 35px rgba(249, 106, 36, 0.45);
 }
 
-.design-card.pos-active:hover {
+.design-card.pos-active:hover,
+.design-card.pos-active:active,
+.design-card.pos-active.is-touch-hover {
   transform: translate3d(0, -8px, calc(var(--carousel-z-active) + 15px)) rotateY(0deg) scale(1.08);
   box-shadow: 0 32px 70px rgba(0, 0, 0, 0.9), 0 0 42px rgba(249, 106, 36, 0.55);
 }
@@ -3629,7 +3637,9 @@ p {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
 }
 
-.design-card.pos-next:hover {
+.design-card.pos-next:hover,
+.design-card.pos-next:active,
+.design-card.pos-next.is-touch-hover {
   transform: translate3d(calc(var(--carousel-x-offset) + 6px), -6px, calc(var(--carousel-z-side) + 15px)) rotateY(calc(-1 * var(--carousel-rot-y) + 3deg)) scale(0.92);
   opacity: 0.92;
   filter: brightness(0.95);
@@ -3647,7 +3657,9 @@ p {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
 }
 
-.design-card.pos-prev:hover {
+.design-card.pos-prev:hover,
+.design-card.pos-prev:active,
+.design-card.pos-prev.is-touch-hover {
   transform: translate3d(calc(-1 * var(--carousel-x-offset) - 6px), -6px, calc(var(--carousel-z-side) + 15px)) rotateY(calc(var(--carousel-rot-y) - 3deg)) scale(0.92);
   opacity: 0.92;
   filter: brightness(0.95);
@@ -3688,7 +3700,9 @@ p {
   outline: none;
 }
 
-.carousel-3d-nav-btn:hover {
+.carousel-3d-nav-btn:hover,
+.carousel-3d-nav-btn:active,
+.carousel-3d-nav-btn.is-touch-hover {
   background: #f96a24;
   color: #0b0807;
   border-color: #f96a24;
@@ -3730,7 +3744,9 @@ p {
   outline: none;
 }
 
-.carousel-3d-dot:hover {
+.carousel-3d-dot:hover,
+.carousel-3d-dot:active,
+.carousel-3d-dot.is-touch-hover {
   background: rgba(249, 106, 36, 0.65);
 }
 
@@ -3772,12 +3788,15 @@ p {
 }
 
 .design-card.pos-active .design-card-zoom-btn,
-.design-card:hover .design-card-zoom-btn {
+.design-card:hover .design-card-zoom-btn,
+.design-card.is-touch-hover .design-card-zoom-btn {
   opacity: 1;
   transform: scale(1);
 }
 
-.design-card-zoom-btn:hover {
+.design-card-zoom-btn:hover,
+.design-card-zoom-btn:active,
+.design-card-zoom-btn.is-touch-hover {
   background: #f96a24;
   color: #0b0807;
   border-color: #f96a24;
@@ -3855,7 +3874,9 @@ p {
   outline: none;
 }
 
-.gallery-lightbox-close:hover {
+.gallery-lightbox-close:hover,
+.gallery-lightbox-close:active,
+.gallery-lightbox-close.is-touch-hover {
   background: #f96a24;
   color: #0b0807;
   border-color: #f96a24;
@@ -3890,7 +3911,9 @@ p {
   outline: none;
 }
 
-.gallery-lightbox-nav:hover {
+.gallery-lightbox-nav:hover,
+.gallery-lightbox-nav:active,
+.gallery-lightbox-nav.is-touch-hover {
   background: #f96a24;
   color: #0b0807;
   border-color: #f96a24;
@@ -4567,7 +4590,9 @@ p {
   transition: transform .3s, box-shadow .3s;
 }
 
-.blog-single-card:hover {
+.blog-single-card:hover,
+.blog-single-card:active,
+.blog-single-card.is-touch-hover {
   transform: scale3d(.98, .98, 1.01);
   box-shadow: 0 .1px .1px #0003;
 }

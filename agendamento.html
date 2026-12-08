@@ -138,7 +138,9 @@
       transition: all 0.3s ease;
     }
 
-    .back-home-btn:hover {
+    .back-home-btn:hover,
+    .back-home-btn:active,
+    .back-home-btn.is-touch-hover {
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.3);
       transform: translateY(-2px);
@@ -312,7 +314,9 @@
       box-sizing: border-box;
     }
 
-    .modality-option:hover {
+    .modality-option:hover,
+    .modality-option:active,
+    .modality-option.is-touch-hover {
       background: rgba(255, 255, 255, 0.05);
       border-color: rgba(249, 106, 36, 0.4);
       transform: translateY(-3px);
@@ -411,7 +415,9 @@
       box-sizing: border-box;
     }
 
-    .date-card-btn:hover:not(.selected) {
+    .date-card-btn:hover:not(.selected),
+    .date-card-btn:active:not(.selected),
+    .date-card-btn.is-touch-hover:not(.selected) {
       background: rgba(255, 255, 255, 0.06);
       border-color: rgba(249, 106, 36, 0.35);
       transform: translateY(-2px);
@@ -501,7 +507,9 @@
     }
 
     .period-tab-btn.active,
-    .period-tab-btn:hover {
+    .period-tab-btn:hover,
+    .period-tab-btn:active,
+    .period-tab-btn.is-touch-hover {
       background: rgba(249, 106, 36, 0.15);
       border-color: var(--primary);
       color: #ffffff;
@@ -525,7 +533,9 @@
       user-select: none;
     }
 
-    .time-pill-btn:hover:not(.disabled):not(.selected) {
+    .time-pill-btn:hover:not(.disabled):not(.selected),
+    .time-pill-btn:active:not(.disabled):not(.selected),
+    .time-pill-btn.is-touch-hover:not(.disabled):not(.selected) {
       background: rgba(255, 255, 255, 0.07);
       border-color: rgba(249, 106, 36, 0.4);
       transform: translateY(-2px);
@@ -533,7 +543,9 @@
 
     .time-pill-btn.selected,
     .time-pill-btn.selected:hover,
-    .time-pill-btn.selected:focus {
+    .time-pill-btn.selected:focus,
+    .time-pill-btn.selected:active,
+    .time-pill-btn.selected.is-touch-hover {
       background: linear-gradient(135deg, #ff7e36 0%, #f96a24 55%, #d84b07 100%) !important;
       border-color: #ff8e4d !important;
       color: #ffffff !important;
@@ -643,7 +655,9 @@
       user-select: none;
     }
 
-    .exp-radio-label:hover {
+    .exp-radio-label:hover,
+    .exp-radio-label:active,
+    .exp-radio-label.is-touch-hover {
       border-color: rgba(249, 106, 36, 0.35);
     }
 
@@ -984,7 +998,9 @@
       gap: 10px;
     }
 
-    .confirm-booking-btn:hover {
+    .confirm-booking-btn:hover,
+    .confirm-booking-btn:active,
+    .confirm-booking-btn.is-touch-hover {
       transform: translateY(-3px) scale(1.02);
       box-shadow: 0 16px 36px rgba(249, 106, 36, 0.55);
     }
@@ -1126,7 +1142,9 @@
       transition: all 0.25s ease;
     }
 
-    .whatsapp-confirm-btn:hover {
+    .whatsapp-confirm-btn:hover,
+    .whatsapp-confirm-btn:active,
+    .whatsapp-confirm-btn.is-touch-hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 26px rgba(37, 211, 102, 0.5);
     }
@@ -1174,7 +1192,9 @@
       }
     }
 
-    .close-modal-btn:hover {
+    .close-modal-btn:hover,
+    .close-modal-btn:active,
+    .close-modal-btn.is-touch-hover {
       background: rgba(255, 255, 255, 0.05);
       color: #ffffff;
     }
@@ -1325,7 +1345,9 @@
       transition: transform 0.3s ease !important;
     }
 
-    .footer-logo-link:hover .footer-logo-image {
+    .footer-logo-link:hover .footer-logo-image,
+    .footer-logo-link:active .footer-logo-image,
+    .footer-logo-link.is-touch-hover .footer-logo-image {
       transform: scale(1.03);
     }
 
@@ -1340,7 +1362,9 @@
       will-change: transform;
     }
 
-    .footer-link:hover .nav-text {
+    .footer-link:hover .nav-text,
+    .footer-link:active .nav-text,
+    .footer-link.is-touch-hover .nav-text {
       transform: translate3d(0, -100%, 0);
     }
 
@@ -1605,9 +1629,17 @@
         cursor: pointer;
         transition: all 0.2s ease;
       }
+      .mobile-wizard-btn-back:hover,
+      .mobile-wizard-btn-back.is-touch-hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(249, 106, 36, 0.45);
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
       .mobile-wizard-btn-back:active {
         transform: scale(0.98);
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(249, 106, 36, 0.45);
       }
 
       .mobile-wizard-btn-next {
@@ -1629,8 +1661,21 @@
         box-shadow: 0 8px 24px rgba(249, 106, 36, 0.36);
         transition: all 0.2s ease;
       }
+      .mobile-wizard-btn-next:hover,
+      .mobile-wizard-btn-next.is-touch-hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 14px 32px rgba(249, 106, 36, 0.56);
+      }
       .mobile-wizard-btn-next:active {
         transform: scale(0.98);
+        box-shadow: 0 14px 32px rgba(249, 106, 36, 0.56);
+      }
+
+      .mobile-stepper-tab:hover,
+      .mobile-stepper-tab:active,
+      .mobile-stepper-tab.is-touch-hover {
+        border-color: rgba(249, 106, 36, 0.5);
+        background: rgba(249, 106, 36, 0.12);
       }
 
       .mobile-summary-back-btn {
@@ -1651,10 +1696,38 @@
         cursor: pointer;
         transition: all 0.2s ease;
       }
-      .mobile-summary-back-btn:hover {
+      .mobile-summary-back-btn:hover,
+      .mobile-summary-back-btn:active,
+      .mobile-summary-back-btn.is-touch-hover {
         color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
         border-color: rgba(249, 106, 36, 0.45);
       }
+    }
+
+    /* Remove highlight nativo mobile nos botões e controles estilizados */
+    a,
+    button,
+    label,
+    .back-home-btn,
+    .modality-option,
+    .date-card-btn,
+    .period-tab-btn,
+    .time-pill-btn,
+    .exp-radio-label,
+    .confirm-booking-btn,
+    .whatsapp-confirm-btn,
+    .close-modal-btn,
+    .mobile-stepper-tab,
+    .mobile-wizard-btn-back,
+    .mobile-wizard-btn-next,
+    .mobile-summary-back-btn,
+    .footer-logo-link,
+    .footer-link,
+    .social-media-link-cover,
+    .footercontact-text,
+    .link {
+      -webkit-tap-highlight-color: transparent;
     }
   </style>
 </head>
@@ -2868,6 +2941,162 @@ Podem confirmar minha vaga e me passar as orientações para o treino?`;
     function closeModal() {
       window.location.href = "./index.html";
     }
+  </script>
+
+  <!-- Script: Controlador Touch-Slide Passivo para Efeitos Visuais em Botões no Mobile -->
+  <script id="alvo-touch-hover-controller">
+    (function () {
+      var BTN_SELECTOR = [
+        '.back-home-btn',
+        '.modality-option',
+        '.date-card-btn',
+        '.period-tab-btn',
+        '.time-pill-btn',
+        '.exp-radio-label',
+        '.confirm-booking-btn',
+        '.whatsapp-confirm-btn',
+        '.close-modal-btn',
+        '.mobile-stepper-tab',
+        '.mobile-wizard-btn-back',
+        '.mobile-wizard-btn-next',
+        '.mobile-summary-back-btn',
+        '.footer-logo-link',
+        '.footer-link',
+        '.social-media-link-cover',
+        '.footercontact-text',
+        '.link'
+      ].join(', ');
+
+      var currentEl = null;
+      var clearTimer = null;
+      var rafId = 0;
+      var lastX = 0;
+      var lastY = 0;
+      var startX = 0;
+      var startY = 0;
+      var moved = false;
+      var isTouching = false;
+
+      function isInteractiveEligible(el) {
+        if (!el) return false;
+        if (el.disabled || el.classList.contains('disabled') || el.getAttribute('aria-disabled') === 'true') {
+          return false;
+        }
+        return true;
+      }
+
+      function updateSpotlightVars(el, clientX, clientY) {
+        if (!el || typeof el.getBoundingClientRect !== 'function') return;
+        var rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        el.style.setProperty('--mouse-x', (clientX - rect.left) + 'px');
+        el.style.setProperty('--mouse-y', (clientY - rect.top) + 'px');
+      }
+
+      function setHoverTarget(nextEl, clientX, clientY) {
+        if (clearTimer) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+        if (currentEl && currentEl !== nextEl) {
+          currentEl.classList.remove('is-touch-hover');
+        }
+        currentEl = isInteractiveEligible(nextEl) ? nextEl : null;
+        if (currentEl) {
+          currentEl.classList.add('is-touch-hover');
+          if (typeof clientX === 'number' && typeof clientY === 'number') {
+            updateSpotlightVars(currentEl, clientX, clientY);
+          }
+        }
+      }
+
+      function clearHoverImmediately() {
+        if (clearTimer) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (currentEl) {
+          currentEl.classList.remove('is-touch-hover');
+          currentEl = null;
+        }
+      }
+
+      function processMoveFrame() {
+        rafId = 0;
+        if (!isTouching) return;
+        var under = document.elementFromPoint(lastX, lastY);
+        var hit = under && under.closest ? under.closest(BTN_SELECTOR) : null;
+        setHoverTarget(hit, lastX, lastY);
+      }
+
+      document.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        document.documentElement.classList.add('alvo-touch-active');
+        isTouching = true;
+        moved = false;
+        var t = e.touches[0];
+        startX = lastX = t.clientX;
+        startY = lastY = t.clientY;
+        var target = e.target && e.target.closest ? e.target.closest(BTN_SELECTOR) : null;
+        setHoverTarget(target, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function (e) {
+        if (!isTouching || !e.touches || !e.touches.length) return;
+        var t = e.touches[0];
+        lastX = t.clientX;
+        lastY = t.clientY;
+        if (!moved && (Math.abs(lastX - startX) > 6 || Math.abs(lastY - startY) > 6)) {
+          moved = true;
+        }
+        if (!rafId) {
+          rafId = requestAnimationFrame(processMoveFrame);
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+        isTouching = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (!currentEl) return;
+        if (clearTimer) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+        if (!moved) {
+          var elToClear = currentEl;
+          clearTimer = setTimeout(function () {
+            clearTimer = null;
+            if (elToClear) elToClear.classList.remove('is-touch-hover');
+            if (currentEl === elToClear) currentEl = null;
+          }, 180);
+        } else {
+          clearHoverImmediately();
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', function () {
+        isTouching = false;
+        clearHoverImmediately();
+      }, { passive: true });
+
+      window.addEventListener('scroll', function () {
+        if (!isTouching && currentEl) {
+          clearHoverImmediately();
+        }
+      }, { passive: true });
+
+      window.addEventListener('blur', clearHoverImmediately, { passive: true });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) clearHoverImmediately();
+      }, { passive: true });
+    })();
   </script>
 </body>
 
