@@ -1545,7 +1545,13 @@
         color: #4ade80;
       }
 
-      /* Oculta todas as etapas e exibe apenas a etapa ativa no Mobile */
+      .mobile-stepper-tab.is-locked {
+        opacity: 0.42;
+        cursor: not-allowed;
+        filter: grayscale(0.25);
+      }
+
+      /* Oculta todas as etapas e o Resumo do Agendamento até conclusão dos Dados Pessoais */
       #booking-form .schedule-main-layout {
         gap: 0;
       }
@@ -1561,16 +1567,16 @@
         border-color: rgba(249, 106, 36, 0.42);
         animation: wizardStepSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      #booking-form[data-mobile-step="5"] .schedule-steps-wrapper {
+      #booking-form[data-mobile-step="5"][data-summary-unlocked="true"] .schedule-steps-wrapper {
         display: none !important;
       }
-      #booking-form[data-mobile-step="5"] .schedule-summary-sticky {
+      #booking-form[data-mobile-step="5"][data-summary-unlocked="true"] .schedule-summary-sticky {
         display: block !important;
         max-width: 100%;
         animation: wizardStepSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       }
       /* Na aba de Resumo (Etapa 5 Mobile), exibe o botão Confirmar Agendamento em primeiro lugar no topo */
-      #booking-form[data-mobile-step="5"] .summary-card-bottom {
+      #booking-form[data-mobile-step="5"][data-summary-unlocked="true"] .summary-card-bottom {
         order: -1;
         margin-top: 0;
         margin-bottom: 18px;
@@ -1671,9 +1677,9 @@
         box-shadow: 0 14px 32px rgba(249, 106, 36, 0.56);
       }
 
-      .mobile-stepper-tab:hover,
-      .mobile-stepper-tab:active,
-      .mobile-stepper-tab.is-touch-hover {
+      .mobile-stepper-tab:not(.is-locked):hover,
+      .mobile-stepper-tab:not(.is-locked):active,
+      .mobile-stepper-tab:not(.is-locked).is-touch-hover {
         border-color: rgba(249, 106, 36, 0.5);
         background: rgba(249, 106, 36, 0.12);
       }
@@ -1791,7 +1797,7 @@
 
   <!-- Layout Principal de Agendamento -->
   <main class="container w-container">
-    <form id="booking-form" data-mobile-step="1" novalidate onsubmit="event.preventDefault(); handleBookingSubmit();">
+    <form id="booking-form" data-mobile-step="1" data-summary-unlocked="false" novalidate onsubmit="event.preventDefault(); handleBookingSubmit();">
       <!-- Barra de Progresso Multi-Etapas (Exclusiva Mobile) -->
       <div class="mobile-wizard-stepper" id="mobile-wizard-stepper" aria-label="Progresso do agendamento">
         <div class="mobile-stepper-top">
@@ -1805,23 +1811,23 @@
           <div class="mobile-stepper-fill" id="mobile-stepper-fill" style="width: 20%;"></div>
         </div>
         <div class="mobile-stepper-tabs" role="tablist">
-          <button type="button" class="mobile-stepper-tab is-current" data-step-tab="1" onclick="goToMobileStep(1)" role="tab">
+          <button type="button" class="mobile-stepper-tab is-current" data-step-tab="1" onclick="goToMobileStep(1, true, true)" role="tab" aria-disabled="false">
             <span class="mobile-stepper-tab-num">1</span>
             <span class="mobile-stepper-tab-label">Aula</span>
           </button>
-          <button type="button" class="mobile-stepper-tab" data-step-tab="2" onclick="goToMobileStep(2)" role="tab">
+          <button type="button" class="mobile-stepper-tab is-locked" data-step-tab="2" onclick="goToMobileStep(2, true, true)" role="tab" aria-disabled="true">
             <span class="mobile-stepper-tab-num">2</span>
             <span class="mobile-stepper-tab-label">Dia</span>
           </button>
-          <button type="button" class="mobile-stepper-tab" data-step-tab="3" onclick="goToMobileStep(3)" role="tab">
+          <button type="button" class="mobile-stepper-tab is-locked" data-step-tab="3" onclick="goToMobileStep(3, true, true)" role="tab" aria-disabled="true">
             <span class="mobile-stepper-tab-num">3</span>
             <span class="mobile-stepper-tab-label">Hora</span>
           </button>
-          <button type="button" class="mobile-stepper-tab" data-step-tab="4" onclick="goToMobileStep(4)" role="tab">
+          <button type="button" class="mobile-stepper-tab is-locked" data-step-tab="4" onclick="goToMobileStep(4, true, true)" role="tab" aria-disabled="true">
             <span class="mobile-stepper-tab-num">4</span>
             <span class="mobile-stepper-tab-label">Dados</span>
           </button>
-          <button type="button" class="mobile-stepper-tab" data-step-tab="5" onclick="goToMobileStep(5)" role="tab">
+          <button type="button" class="mobile-stepper-tab is-locked" data-step-tab="5" onclick="goToMobileStep(5, true, true)" role="tab" aria-disabled="true">
             <span class="mobile-stepper-tab-num">5</span>
             <span class="mobile-stepper-tab-label">Resumo</span>
           </button>
@@ -2115,7 +2121,7 @@
                   <span>Voltar</span>
                 </button>
                 <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(5)">
-                  <span>Revisar e Confirmar</span>
+                  <span>Avançar para o Resumo</span>
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </button>
               </div>
@@ -2776,10 +2782,14 @@
       }
 
       clearUserStepError();
+      if (typeof syncMobileWizardLocks === "function") {
+        syncMobileWizardLocks();
+      }
     }
 
     // Controle do Wizard Multi-Etapas (Exclusivo Mobile <= 991px)
     let currentMobileStep = 1;
+    let maxUnlockedStep = 1;
     const MOBILE_STEP_META = {
       1: { title: "Escolha a Modalidade", pct: 20 },
       2: { title: "Escolha o Dia", pct: 40 },
@@ -2806,15 +2816,23 @@
       if (box) box.classList.remove("visible");
     }
 
+    function isPersonalDataValid() {
+      const nameEl = document.getElementById("user-name");
+      const phoneEl = document.getElementById("user-phone");
+      const name = nameEl ? nameEl.value.trim() : "";
+      const phoneDigits = phoneEl ? phoneEl.value.replace(/\D/g, "") : "";
+      return name.length >= 2 && phoneDigits.length >= 10;
+    }
+
     function validateUserFields() {
       const name = document.getElementById("user-name").value.trim();
-      const phone = document.getElementById("user-phone").value.trim();
+      const phoneDigits = document.getElementById("user-phone").value.replace(/\D/g, "");
 
-      if (!name) {
+      if (!name || name.length < 2) {
         showUserStepError("Por favor, preencha o seu nome completo para continuar.", "user-name");
         return false;
       }
-      if (!phone || phone.length < 14) {
+      if (!phoneDigits || phoneDigits.length < 10) {
         showUserStepError("Por favor, informe um número de WhatsApp válido com DDD.", "user-phone");
         return false;
       }
@@ -2822,15 +2840,74 @@
       return true;
     }
 
-    function goToMobileStep(step, shouldScroll = true) {
+    function syncMobileWizardLocks() {
+      const form = document.getElementById("booking-form");
+      const canUnlockSummary = Boolean(
+        maxUnlockedStep >= 5 &&
+        state.modality &&
+        state.selectedDate &&
+        state.selectedTime &&
+        isPersonalDataValid()
+      );
+      if (form) {
+        form.setAttribute("data-summary-unlocked", canUnlockSummary ? "true" : "false");
+        if (!canUnlockSummary && currentMobileStep === 5) {
+          currentMobileStep = 4;
+          form.setAttribute("data-mobile-step", "4");
+        }
+      }
+
+      document.querySelectorAll(".mobile-stepper-tab").forEach(tab => {
+        const n = parseInt(tab.getAttribute("data-step-tab"), 10);
+        const numEl = tab.querySelector(".mobile-stepper-tab-num");
+        const isLocked = n === 5
+          ? !canUnlockSummary
+          : n > maxUnlockedStep;
+        tab.classList.toggle("is-current", n === currentMobileStep);
+        tab.classList.toggle("is-done", n < currentMobileStep && !isLocked);
+        tab.classList.toggle("is-locked", isLocked);
+        tab.setAttribute("aria-disabled", isLocked ? "true" : "false");
+        if (numEl) {
+          numEl.innerHTML = (n < currentMobileStep && !isLocked)
+            ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            : String(n);
+        }
+      });
+    }
+
+    function goToMobileStep(step, shouldScroll = true, fromTab = false) {
       const targetStep = Math.max(1, Math.min(5, step));
 
-      // Ao avançar para a etapa 5 (Resumo), valida Nome e WhatsApp na etapa 4
-      if (targetStep === 5 && !validateUserFields()) {
-        if (currentMobileStep !== 4) {
-          goToMobileStep(4, shouldScroll);
+      // Bloqueia pular etapas não desbloqueadas pelo stepper superior (garante todas as etapas em ordem)
+      if (fromTab && targetStep > maxUnlockedStep) {
+        if (currentMobileStep === 4 && targetStep === 5) {
+          if (!validateUserFields()) return;
+          maxUnlockedStep = 5;
+        } else {
+          return;
         }
-        return;
+      }
+
+      // Validação sequencial ao avançar
+      if (targetStep >= 2 && !state.modality) return;
+      if (targetStep >= 3 && !state.selectedDate) return;
+      if (targetStep >= 4 && !state.selectedTime) return;
+
+      // Ao avançar para a etapa 5 (Resumo), exige conclusão das etapas 1-4 + Nome e WhatsApp válidos
+      if (targetStep === 5) {
+        if (maxUnlockedStep < 4 && currentMobileStep < 4) {
+          return;
+        }
+        if (!validateUserFields()) {
+          if (currentMobileStep !== 4) {
+            goToMobileStep(4, shouldScroll, false);
+          }
+          syncMobileWizardLocks();
+          return;
+        }
+        maxUnlockedStep = 5;
+      } else if (targetStep > maxUnlockedStep) {
+        maxUnlockedStep = targetStep;
       }
 
       currentMobileStep = targetStep;
@@ -2848,17 +2925,7 @@
       if (pctEl) pctEl.innerText = `${meta.pct}%`;
       if (fillEl) fillEl.style.width = `${meta.pct}%`;
 
-      document.querySelectorAll(".mobile-stepper-tab").forEach(tab => {
-        const n = parseInt(tab.getAttribute("data-step-tab"), 10);
-        const numEl = tab.querySelector(".mobile-stepper-tab-num");
-        tab.classList.toggle("is-current", n === targetStep);
-        tab.classList.toggle("is-done", n < targetStep);
-        if (numEl) {
-          numEl.innerHTML = n < targetStep
-            ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-            : String(n);
-        }
-      });
+      syncMobileWizardLocks();
 
       if (shouldScroll && window.innerWidth <= 991) {
         const stepper = document.getElementById("mobile-wizard-stepper");
