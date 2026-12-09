@@ -1850,7 +1850,7 @@
 
             <div class="modalities-grid" id="modalities-container">
               <!-- Musculação -->
-              <div class="modality-option selected" data-modality="Musculação" data-icon="dumbbell" onclick="selectModality(this)">
+              <div class="modality-option" data-modality="Musculação" data-icon="dumbbell" onclick="selectModality(this)">
                 <div class="modality-top-row">
                   <div class="modality-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1941,11 +1941,21 @@
               </div>
             </div>
 
+            <!-- Alerta inline de validação (Modalidade) -->
+            <div class="step-inline-error" id="step-modality-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="step-modality-error-text">Por favor, selecione uma modalidade para continuar.</span>
+            </div>
+
             <!-- Navegação Mobile: Etapa 1 -> 2 -->
             <div class="mobile-step-footer">
               <div class="mobile-step-selection-pill">
                 <span>Modalidade escolhida:</span>
-                <strong id="mob-sel-modality">Musculação</strong>
+                <strong id="mob-sel-modality">A escolher</strong>
               </div>
               <div class="mobile-step-nav-row">
                 <button type="button" class="mobile-wizard-btn-next" onclick="goToMobileStep(2)">
@@ -1976,11 +1986,21 @@
               <input type="date" id="date-custom-picker" class="date-custom-input" onchange="handleCustomDateChange(this.value)" />
             </div>
 
+            <!-- Alerta inline de validação (Dia) -->
+            <div class="step-inline-error" id="step-date-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="step-date-error-text">Por favor, selecione um dia disponível para continuar.</span>
+            </div>
+
             <!-- Navegação Mobile: Etapa 2 -> 3 -->
             <div class="mobile-step-footer">
               <div class="mobile-step-selection-pill">
                 <span>Dia selecionado:</span>
-                <strong id="mob-sel-date">Carregando...</strong>
+                <strong id="mob-sel-date">A escolher</strong>
               </div>
               <div class="mobile-step-nav-row">
                 <button type="button" class="mobile-wizard-btn-back" onclick="goToMobileStep(1)">
@@ -2016,11 +2036,21 @@
               <!-- Horários dinâmicos preenchidos via JS -->
             </div>
 
+            <!-- Alerta inline de validação (Horário) -->
+            <div class="step-inline-error" id="step-time-error" role="alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="step-time-error-text">Por favor, selecione um horário disponível para continuar.</span>
+            </div>
+
             <!-- Navegação Mobile: Etapa 3 -> 4 -->
             <div class="mobile-step-footer">
               <div class="mobile-step-selection-pill">
                 <span>Horário selecionado:</span>
-                <strong id="mob-sel-time">19:00</strong>
+                <strong id="mob-sel-time">A escolher</strong>
               </div>
               <div class="mobile-step-nav-row">
                 <button type="button" class="mobile-wizard-btn-back" onclick="goToMobileStep(2)">
@@ -2150,7 +2180,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"></path></svg>
                     Modalidade:
                   </span>
-                  <span class="voucher-row-val highlight" id="sum-modality">Musculação</span>
+                  <span class="voucher-row-val highlight" id="sum-modality">A escolher</span>
                 </div>
 
                 <div class="voucher-row">
@@ -2158,7 +2188,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     Data:
                   </span>
-                  <span class="voucher-row-val" id="sum-date">Carregando...</span>
+                  <span class="voucher-row-val" id="sum-date">A escolher</span>
                 </div>
 
                 <div class="voucher-row">
@@ -2166,7 +2196,7 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     Horário:
                   </span>
-                  <span class="voucher-row-val highlight" id="sum-time">19:00</span>
+                  <span class="voucher-row-val highlight" id="sum-time">A escolher</span>
                 </div>
 
                 <div class="voucher-row">
@@ -2515,16 +2545,17 @@
 
   <!-- Script Lógico do Agendamento Interativo -->
   <script>
-    // Estado do Agendamento
+    // Estado do Agendamento (sem pré-seleções automáticas; modalidade só pré-seleciona via ?modalidade=...)
     const state = {
-      modality: "Musculação",
+      modality: null,
       selectedDate: null,
-      selectedTime: "19:00",
+      selectedTime: null,
       userName: "",
       userPhone: "",
       experience: "Iniciante (Primeira vez)",
       goal: ""
     };
+    let currentPeriodFilter = "all";
 
     const weekdays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
     const months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
@@ -2547,23 +2578,40 @@
       { time: "21:00", period: "evening" },
     ];
 
+    // Normaliza texto para comparação tolerante a acentos (?modalidade=...)
+    function normalizeText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
+    }
+
     // Inicialização
     document.addEventListener("DOMContentLoaded", function () {
       generateDateCards();
-      renderTimeSlots();
+      renderTimeSlots("all");
 
-      // Suporte para URL params (?modalidade=...)
+      // Garante que nenhuma modalidade inicie pré-selecionada sem ?modalidade=... válido
+      document.querySelectorAll(".modality-option").forEach(el => el.classList.remove("selected"));
+      state.modality = null;
+
+      // Suporte para URL params (?modalidade=...) vindo dos cards de modalidades do site principal
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const modParam = urlParams.get("modalidade");
         if (modParam) {
-          const cleanMod = decodeURIComponent(modParam).trim().toLowerCase();
-          const target = Array.from(document.querySelectorAll(".modality-option")).find(el => {
-            const m = (el.dataset.modality || "").toLowerCase();
-            return m.includes(cleanMod) || cleanMod.includes(m);
-          });
-          if (target) {
-            selectModality(target);
+          let decodedParam = modParam;
+          try { decodedParam = decodeURIComponent(modParam); } catch (_) {}
+          const cleanMod = normalizeText(decodedParam);
+          if (cleanMod) {
+            const target = Array.from(document.querySelectorAll(".modality-option")).find(el => {
+              const m = normalizeText(el.dataset.modality);
+              return m === cleanMod || m.includes(cleanMod) || cleanMod.includes(m);
+            });
+            if (target) {
+              selectModality(target);
+            }
           }
         }
       } catch (e) {
@@ -2571,12 +2619,15 @@
       }
 
       updateSummary();
+      syncMobileWizardLocks();
     });
 
-    // Gera os próximos 14 dias a partir de amanhã (ou hoje se for cedo)
+    // Gera os próximos 14 dias disponíveis SEM pré-selecionar nenhum automaticamente
     function generateDateCards() {
       const container = document.getElementById("dates-slider");
       container.innerHTML = "";
+      const picker = document.getElementById("date-custom-picker");
+      if (picker) picker.value = "";
 
       const today = new Date();
       // Inicia em hoje ou amanhã dependendo do horário
@@ -2592,19 +2643,10 @@
         const isoString = d.toISOString().split("T")[0];
 
         const card = document.createElement("div");
-        card.className = "date-card-btn" + (i === startOffset ? " selected" : "");
+        card.className = "date-card-btn";
         card.dataset.dateIso = isoString;
         card.dataset.dateDisplay = `${dayName}, ${dayNumber} de ${monthName}`;
         card.dataset.dayOfWeek = d.getDay();
-
-        if (i === startOffset) {
-          state.selectedDate = {
-            iso: isoString,
-            display: `${dayName}, ${dayNumber} de ${monthName}`,
-            dayOfWeek: d.getDay()
-          };
-          document.getElementById("date-custom-picker").value = isoString;
-        }
 
         card.innerHTML = `
           <div class="date-weekday">${dayName}</div>
@@ -2620,8 +2662,9 @@
             display: `${dayName}, ${dayNumber} de ${monthName}`,
             dayOfWeek: d.getDay()
           };
-          document.getElementById("date-custom-picker").value = isoString;
-          renderTimeSlots();
+          if (picker) picker.value = isoString;
+          clearStepError("step-date-error");
+          renderTimeSlots(currentPeriodFilter);
           updateSummary();
         };
 
@@ -2631,7 +2674,13 @@
 
     // Seletor de data livre
     function handleCustomDateChange(val) {
-      if (!val) return;
+      if (!val) {
+        state.selectedDate = null;
+        document.querySelectorAll(".date-card-btn").forEach(card => card.classList.remove("selected"));
+        renderTimeSlots(currentPeriodFilter);
+        updateSummary();
+        return;
+      }
       const parts = val.split("-");
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
       const dayName = weekdays[d.getDay()];
@@ -2653,21 +2702,33 @@
         }
       });
 
-      renderTimeSlots();
+      clearStepError("step-date-error");
+      renderTimeSlots(currentPeriodFilter);
       updateSummary();
     }
 
     // Renderiza horários respeitando limites da academia (sábado até 15h, domingo até 13h30)
+    // NUNCA pré-seleciona automaticamente nenhum horário
     function renderTimeSlots(periodFilter = "all") {
+      currentPeriodFilter = periodFilter;
       const container = document.getElementById("times-container");
       container.innerHTML = "";
 
       const dayOfWeek = state.selectedDate ? state.selectedDate.dayOfWeek : 1;
 
+      // Se o horário já escolhido ficou indisponível no novo dia selecionado, limpa sem auto-selecionar outro
+      if (state.selectedTime) {
+        const chosenHour = parseInt(state.selectedTime.split(":")[0], 10);
+        const becameDisabled = (dayOfWeek === 0 && chosenHour >= 14) || (dayOfWeek === 6 && chosenHour >= 15);
+        if (becameDisabled) {
+          state.selectedTime = null;
+        }
+      }
+
       timeSlots.forEach(slot => {
         if (periodFilter !== "all" && slot.period !== periodFilter) return;
 
-        const hour = parseInt(slot.time.split(":")[0]);
+        const hour = parseInt(slot.time.split(":")[0], 10);
         let isDisabled = false;
 
         // Regras de horário da Alvo02Fit:
@@ -2675,10 +2736,10 @@
         if (dayOfWeek === 0 && hour >= 14) isDisabled = true;
         // Sábado (6): abre até 15h
         if (dayOfWeek === 6 && hour >= 15) isDisabled = true;
-        // Sexta (5): fecha às 22h (horário das 21h permitido)
 
+        const isSelected = Boolean(state.selectedTime && slot.time === state.selectedTime && !isDisabled);
         const btn = document.createElement("div");
-        btn.className = "time-pill-btn" + (slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
+        btn.className = "time-pill-btn" + (isSelected ? " selected" : "") + (isDisabled ? " disabled" : "");
         btn.innerHTML = `
           <div class="time-val">${slot.time}</div>
           <div class="time-tag">${isDisabled ? "Fechado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite")}</div>
@@ -2689,23 +2750,13 @@
             document.querySelectorAll(".time-pill-btn").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
             state.selectedTime = slot.time;
+            clearStepError("step-time-error");
             updateSummary();
           };
         }
 
         container.appendChild(btn);
       });
-
-      // Se o horário atual ficou desabilitado, seleciona o primeiro disponível
-      const activeBtn = container.querySelector(".time-pill-btn.selected");
-      if (!activeBtn) {
-        const firstAvailable = container.querySelector(".time-pill-btn:not(.disabled)");
-        if (firstAvailable) {
-          firstAvailable.classList.add("selected");
-          state.selectedTime = firstAvailable.querySelector(".time-val").innerText;
-          updateSummary();
-        }
-      }
     }
 
     // Filtro de turnos
@@ -2720,6 +2771,7 @@
       document.querySelectorAll(".modality-option").forEach(el => el.classList.remove("selected"));
       element.classList.add("selected");
       state.modality = element.dataset.modality;
+      clearStepError("step-modality-error");
       updateSummary();
     }
 
@@ -2750,9 +2802,9 @@
 
     // Atualiza Painel de Resumo e indicadores do Wizard Mobile
     function updateSummary() {
-      const modText = state.modality;
-      const dateText = state.selectedDate ? state.selectedDate.display : "A definir";
-      const timeText = state.selectedTime || "A definir";
+      const modText = state.modality || "A escolher";
+      const dateText = state.selectedDate ? state.selectedDate.display : "A escolher";
+      const timeText = state.selectedTime || "A escolher";
 
       document.getElementById("sum-modality").innerText = modText;
       document.getElementById("sum-date").innerText = dateText;
@@ -2798,13 +2850,20 @@
       5: { title: "Resumo e Confirmação", pct: 100 }
     };
 
+    function showStepError(boxId, textId, msg) {
+      const box = document.getElementById(boxId);
+      const txt = document.getElementById(textId);
+      if (txt && msg) txt.innerText = msg;
+      if (box) box.classList.add("visible");
+    }
+
+    function clearStepError(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.remove("visible");
+    }
+
     function showUserStepError(msg, focusId) {
-      const box = document.getElementById("step-user-error");
-      const txt = document.getElementById("step-user-error-text");
-      if (box && txt) {
-        txt.innerText = msg;
-        box.classList.add("visible");
-      }
+      showStepError("step-user-error", "step-user-error-text", msg);
       if (focusId) {
         const el = document.getElementById(focusId);
         if (el) setTimeout(() => el.focus(), 60);
@@ -2812,8 +2871,16 @@
     }
 
     function clearUserStepError() {
-      const box = document.getElementById("step-user-error");
-      if (box) box.classList.remove("visible");
+      clearStepError("step-user-error");
+    }
+
+    function scrollToStepCardDesktop(cardId) {
+      const el = document.getElementById(cardId);
+      if (!el) return;
+      const nav = document.querySelector(".schedule-nav");
+      const offset = (nav ? nav.offsetHeight : 76) + 20;
+      const topY = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
     }
 
     function isPersonalDataValid() {
@@ -2840,8 +2907,19 @@
       return true;
     }
 
+    function getHighestAllowedStep() {
+      if (!state.modality) return 1;
+      if (!state.selectedDate) return 2;
+      if (!state.selectedTime) return 3;
+      return 4;
+    }
+
     function syncMobileWizardLocks() {
       const form = document.getElementById("booking-form");
+      const highestAllowed = getHighestAllowedStep();
+      if (maxUnlockedStep > highestAllowed && highestAllowed < 4) {
+        maxUnlockedStep = highestAllowed;
+      }
       const canUnlockSummary = Boolean(
         maxUnlockedStep >= 5 &&
         state.modality &&
@@ -2852,17 +2930,26 @@
       if (form) {
         form.setAttribute("data-summary-unlocked", canUnlockSummary ? "true" : "false");
         if (!canUnlockSummary && currentMobileStep === 5) {
-          currentMobileStep = 4;
-          form.setAttribute("data-mobile-step", "4");
+          currentMobileStep = Math.min(4, highestAllowed);
+          form.setAttribute("data-mobile-step", String(currentMobileStep));
         }
       }
 
       document.querySelectorAll(".mobile-stepper-tab").forEach(tab => {
         const n = parseInt(tab.getAttribute("data-step-tab"), 10);
         const numEl = tab.querySelector(".mobile-stepper-tab-num");
-        const isLocked = n === 5
-          ? !canUnlockSummary
-          : n > maxUnlockedStep;
+        let isLocked = true;
+        if (n === 1) {
+          isLocked = false;
+        } else if (n === 2) {
+          isLocked = !state.modality;
+        } else if (n === 3) {
+          isLocked = !(state.modality && state.selectedDate);
+        } else if (n === 4) {
+          isLocked = !(state.modality && state.selectedDate && state.selectedTime);
+        } else if (n === 5) {
+          isLocked = !canUnlockSummary;
+        }
         tab.classList.toggle("is-current", n === currentMobileStep);
         tab.classList.toggle("is-done", n < currentMobileStep && !isLocked);
         tab.classList.toggle("is-locked", isLocked);
@@ -2878,24 +2965,30 @@
     function goToMobileStep(step, shouldScroll = true, fromTab = false) {
       const targetStep = Math.max(1, Math.min(5, step));
 
-      // Bloqueia pular etapas não desbloqueadas pelo stepper superior (garante todas as etapas em ordem)
-      if (fromTab && targetStep > maxUnlockedStep) {
-        if (currentMobileStep === 4 && targetStep === 5) {
-          if (!validateUserFields()) return;
-          maxUnlockedStep = 5;
-        } else {
-          return;
+      // Validação sequencial obrigatória (tanto pelos botões Avançar quanto pelas abas do stepper)
+      if (targetStep >= 2 && !state.modality) {
+        showStepError("step-modality-error", "step-modality-error-text", "Por favor, selecione uma modalidade antes de avançar.");
+        return;
+      }
+      if (targetStep >= 3 && !state.selectedDate) {
+        if (currentMobileStep === 2) {
+          showStepError("step-date-error", "step-date-error-text", "Por favor, selecione um dia disponível antes de avançar.");
         }
+        return;
+      }
+      if (targetStep >= 4 && !state.selectedTime) {
+        if (currentMobileStep === 3) {
+          showStepError("step-time-error", "step-time-error-text", "Por favor, selecione um horário disponível antes de avançar.");
+        }
+        return;
       }
 
-      // Validação sequencial ao avançar
-      if (targetStep >= 2 && !state.modality) return;
-      if (targetStep >= 3 && !state.selectedDate) return;
-      if (targetStep >= 4 && !state.selectedTime) return;
-
-      // Ao avançar para a etapa 5 (Resumo), exige conclusão das etapas 1-4 + Nome e WhatsApp válidos
+      // Etapa 5 (Resumo): exige que usuário já esteja na Etapa 4 e valide Nome + WhatsApp
       if (targetStep === 5) {
-        if (maxUnlockedStep < 4 && currentMobileStep < 4) {
+        if (fromTab && currentMobileStep < 4 && maxUnlockedStep < 5) {
+          return;
+        }
+        if (currentMobileStep < 4 && maxUnlockedStep < 4) {
           return;
         }
         if (!validateUserFields()) {
@@ -2938,11 +3031,30 @@
       }
     }
 
-    // Envio e Abertura do Modal de Sucesso
+    // Envio e Abertura do Modal de Sucesso (validação completa Mobile + Desktop)
     function handleBookingSubmit() {
+      const isMobile = window.innerWidth <= 991;
+
+      if (!state.modality) {
+        showStepError("step-modality-error", "step-modality-error-text", "Por favor, selecione uma modalidade para confirmar o agendamento.");
+        if (isMobile) goToMobileStep(1, true); else scrollToStepCardDesktop("step-card-modality");
+        return;
+      }
+      if (!state.selectedDate) {
+        showStepError("step-date-error", "step-date-error-text", "Por favor, selecione o dia desejado para confirmar o agendamento.");
+        if (isMobile) goToMobileStep(2, true); else scrollToStepCardDesktop("step-card-date");
+        return;
+      }
+      if (!state.selectedTime) {
+        showStepError("step-time-error", "step-time-error-text", "Por favor, selecione um horário disponível para confirmar o agendamento.");
+        if (isMobile) goToMobileStep(3, true); else scrollToStepCardDesktop("step-card-time");
+        return;
+      }
       if (!validateUserFields()) {
-        if (window.innerWidth <= 991 && currentMobileStep !== 4) {
+        if (isMobile && currentMobileStep !== 4) {
           goToMobileStep(4, true);
+        } else if (!isMobile) {
+          scrollToStepCardDesktop("step-card-user");
         }
         return;
       }
