@@ -2531,6 +2531,10 @@
         </div>
       </div>
 
+      <div id="modal-demo-status" style="margin: -10px 0 18px; padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.45; text-align: left; background: rgba(249,106,36,0.08); border: 1px solid rgba(249,106,36,0.32); color: #ffd6be;">
+        &#8505; Modo demonstrativo: reserva salva localmente neste navegador e dispon&iacute;vel no Painel da Recep&ccedil;&atilde;o.
+      </div>
+
       <div class="success-modal-actions">
         <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-confirm-btn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2622,25 +2626,35 @@
       syncMobileWizardLocks();
     });
 
+    function formatLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     // Gera os próximos 14 dias disponíveis SEM pré-selecionar nenhum automaticamente
     function generateDateCards() {
       const container = document.getElementById("dates-slider");
       container.innerHTML = "";
-      const picker = document.getElementById("date-custom-picker");
-      if (picker) picker.value = "";
-
       const today = new Date();
+      const todayIso = formatLocalIso(today);
+      const picker = document.getElementById("date-custom-picker");
+      if (picker) {
+        picker.value = "";
+        picker.min = todayIso;
+      }
+
       // Inicia em hoje ou amanhã dependendo do horário
       const startOffset = today.getHours() >= 20 ? 1 : 0;
 
       for (let i = startOffset; i < startOffset + 14; i++) {
-        const d = new Date();
-        d.setDate(today.getDate() + i);
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
 
         const dayName = i === 0 ? "Hoje" : weekdays[d.getDay()];
         const dayNumber = d.getDate();
         const monthName = months[d.getMonth()];
-        const isoString = d.toISOString().split("T")[0];
+        const isoString = formatLocalIso(d);
 
         const card = document.createElement("div");
         card.className = "date-card-btn";
@@ -2672,7 +2686,7 @@
       }
     }
 
-    // Seletor de data livre
+    // Seletor de data livre (bloqueia datas passadas)
     function handleCustomDateChange(val) {
       if (!val) {
         state.selectedDate = null;
@@ -2681,9 +2695,16 @@
         updateSummary();
         return;
       }
+      const todayIso = formatLocalIso(new Date());
+      if (val < todayIso) {
+        const picker = document.getElementById("date-custom-picker");
+        if (picker) picker.value = state.selectedDate ? state.selectedDate.iso : "";
+        showStepError("step-date-error", "Selecione uma data a partir de hoje.");
+        return;
+      }
       const parts = val.split("-");
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      const dayName = weekdays[d.getDay()];
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const dayName = val === todayIso ? "Hoje" : weekdays[d.getDay()];
       const dayNumber = d.getDate();
       const monthName = months[d.getMonth()];
 
@@ -2716,10 +2737,20 @@
 
       const dayOfWeek = state.selectedDate ? state.selectedDate.dayOfWeek : 1;
 
+      const now = new Date();
+      const todayIso = formatLocalIso(now);
+      const isToday = Boolean(state.selectedDate && state.selectedDate.iso === todayIso);
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
       // Se o horário já escolhido ficou indisponível no novo dia selecionado, limpa sem auto-selecionar outro
       if (state.selectedTime) {
-        const chosenHour = parseInt(state.selectedTime.split(":")[0], 10);
-        const becameDisabled = (dayOfWeek === 0 && chosenHour >= 14) || (dayOfWeek === 6 && chosenHour >= 15);
+        const chosenParts = state.selectedTime.split(":");
+        const chosenHour = parseInt(chosenParts[0], 10);
+        const chosenMins = chosenHour * 60 + parseInt(chosenParts[1] || "0", 10);
+        const becameDisabled =
+          (dayOfWeek === 0 && (chosenHour < 9 || chosenHour >= 14)) ||
+          (dayOfWeek === 6 && (chosenHour < 9 || chosenHour >= 15)) ||
+          (isToday && chosenMins <= nowMinutes + 30);
         if (becameDisabled) {
           state.selectedTime = null;
         }
@@ -2728,21 +2759,23 @@
       timeSlots.forEach(slot => {
         if (periodFilter !== "all" && slot.period !== periodFilter) return;
 
-        const hour = parseInt(slot.time.split(":")[0], 10);
-        let isDisabled = false;
+        const parts = slot.time.split(":");
+        const hour = parseInt(parts[0], 10);
+        const slotMinutes = hour * 60 + parseInt(parts[1] || "0", 10);
 
-        // Regras de horário da Alvo02Fit:
-        // Domingo (0): abre até 13h30
-        if (dayOfWeek === 0 && hour >= 14) isDisabled = true;
-        // Sábado (6): abre até 15h
-        if (dayOfWeek === 6 && hour >= 15) isDisabled = true;
+        // Regras oficiais da Alvo02Fit: Sáb 09h-15h | Dom 09h-13h30 | Hoje sem horários passados
+        const isClosedDay =
+          (dayOfWeek === 0 && (hour < 9 || hour >= 14)) ||
+          (dayOfWeek === 6 && (hour < 9 || hour >= 15));
+        const isPastToday = isToday && slotMinutes <= nowMinutes + 30;
+        const isDisabled = isClosedDay || isPastToday;
 
         const isSelected = Boolean(state.selectedTime && slot.time === state.selectedTime && !isDisabled);
         const btn = document.createElement("div");
         btn.className = "time-pill-btn" + (isSelected ? " selected" : "") + (isDisabled ? " disabled" : "");
         btn.innerHTML = `
           <div class="time-val">${slot.time}</div>
-          <div class="time-tag">${isDisabled ? "Fechado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite")}</div>
+          <div class="time-tag">${isClosedDay ? "Fechado" : (isPastToday ? "Encerrado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite"))}</div>
         `;
 
         if (!isDisabled) {
@@ -3072,7 +3105,7 @@
           name: name,
           phone: phone,
           modality: state.modality,
-          dateIso: state.selectedDate ? state.selectedDate.iso : new Date().toISOString().split("T")[0],
+          dateIso: state.selectedDate ? state.selectedDate.iso : formatLocalIso(new Date()),
           dateDisplay: state.selectedDate ? state.selectedDate.display : "Data a definir",
           time: state.selectedTime,
           experience: state.experience,
